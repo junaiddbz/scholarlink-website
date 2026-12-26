@@ -41,6 +41,10 @@ const nextConfig: NextConfig = {
         source: "/__/auth/:path*",
         destination: "https://scholarlink-a7574.firebaseapp.com/__/auth/:path*",
       },
+      {
+        source: "/__/firebase/:path*",
+        destination: "https://scholarlink-a7574.firebaseapp.com/__/firebase/:path*",
+      },
     ];
   },
 };
