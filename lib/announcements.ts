@@ -1,4 +1,5 @@
 export type AnnouncementPriority = 1 | 2 | 3 | 4 | 5;
+export type AnnouncementCtaStyle = "primary" | "accent" | "whatsapp";
 
 export interface AnnouncementItem {
   id: string;
@@ -6,6 +7,7 @@ export interface AnnouncementItem {
   message: string;
   ctaLabel?: string | null;
   ctaHref?: string | null;
+  ctaStyle?: AnnouncementCtaStyle | null;
   priority: AnnouncementPriority;
   isPublished: boolean;
   isPinned: boolean;
@@ -20,45 +22,83 @@ export interface AnnouncementCtaOption {
   href: string;
   label: string;
   recommendedCtaLabel: string;
+  group?: "pages" | "categories" | "programs";
 }
 
 export const ANNOUNCEMENT_CTA_OPTIONS: AnnouncementCtaOption[] = [
-  { href: "/", label: "Home", recommendedCtaLabel: "Go Home" },
-  { href: "/courses", label: "Courses (All)", recommendedCtaLabel: "View Courses" },
+  { href: "/", label: "Home", recommendedCtaLabel: "Go Home", group: "pages" },
   {
-    href: "/courses?category=academic",
-    label: "Courses: Academic",
-    recommendedCtaLabel: "Explore Academic Courses",
+    href: "/academic-tutoring",
+    label: "Academic Tutoring",
+    recommendedCtaLabel: "Explore Academic Tutoring",
+    group: "pages",
   },
   {
-    href: "/courses?category=quran",
-    label: "Courses: Quran",
-    recommendedCtaLabel: "Explore Quran Courses",
+    href: "/courses",
+    label: "Courses (All)",
+    recommendedCtaLabel: "Explore Courses",
+    group: "pages",
   },
   {
-    href: "/courses?category=computer",
-    label: "Courses: Computer",
-    recommendedCtaLabel: "Explore Computer Courses",
+    href: "/request-tutor",
+    label: "Request a Tutor (Demo Form)",
+    recommendedCtaLabel: "Book Free Demo",
+    group: "pages",
   },
   {
-    href: "/courses?category=media",
-    label: "Courses: Media",
-    recommendedCtaLabel: "Explore Media Courses",
+    href: "/admissions",
+    label: "Admissions",
+    recommendedCtaLabel: "See Admissions Guide",
+    group: "pages",
   },
   {
-    href: "/courses?category=language",
-    label: "Courses: Language",
-    recommendedCtaLabel: "Explore Language Courses",
+    href: "/tutors",
+    label: "Tutors Directory",
+    recommendedCtaLabel: "Meet Our Tutors",
+    group: "pages",
   },
-  { href: "/admissions", label: "Admissions", recommendedCtaLabel: "See Admissions Guide" },
   {
-    href: "/admissions#apply-now",
-    label: "Admissions: Apply Now",
-    recommendedCtaLabel: "Start Application",
+    href: "/become-a-tutor",
+    label: "Become a Tutor (Hiring / Apply)",
+    recommendedCtaLabel: "Become a Tutor",
+    group: "pages",
   },
-  { href: "/reviews", label: "Reviews", recommendedCtaLabel: "Read Reviews" },
-  { href: "/experts", label: "Faculty", recommendedCtaLabel: "Meet Faculty" },
-  { href: "/about", label: "About Us", recommendedCtaLabel: "Learn More" },
+  {
+    href: "/reviews",
+    label: "Reviews",
+    recommendedCtaLabel: "Read Reviews",
+    group: "pages",
+  },
+  {
+    href: "/leave-review",
+    label: "Leave a Review",
+    recommendedCtaLabel: "Leave a Review",
+    group: "pages",
+  },
+  {
+    href: "/about",
+    label: "About Us",
+    recommendedCtaLabel: "Learn More",
+    group: "pages",
+  },
+  {
+    href: "/privacy",
+    label: "Privacy Policy",
+    recommendedCtaLabel: "View Privacy Policy",
+    group: "pages",
+  },
+  {
+    href: "/portal",
+    label: "Portal Hub (Tutor & Admin)",
+    recommendedCtaLabel: "Open Portal",
+    group: "pages",
+  },
+  {
+    href: "/portal/tutor",
+    label: "Tutor Portal",
+    recommendedCtaLabel: "Open Tutor Portal",
+    group: "pages",
+  },
 ];
 
 export function parseAnnouncementTime(value?: string | null) {
@@ -115,42 +155,42 @@ export function sortAnnouncements(items: AnnouncementItem[]) {
 
 export const ANNOUNCEMENTS: AnnouncementItem[] = [
   {
-    id: "announcement-summer-admissions-2026",
-    title: "Summer 2026 Admissions Open",
+    id: "announcement-rolling-demo",
+    title: "Free 1-on-1 Trial Demo Class Available",
     message:
-      "Admissions are now open for Quran, Academic, and Language tracks. Limited evening seats available.",
-    ctaLabel: "Apply Now",
-    ctaHref: "/admissions#apply-now",
+      "Start anytime with flexible UK, GCC, Canada, and Pakistan timings across Academic, IELTS, Quran, and Coding tracks.",
+    ctaLabel: "Book Free Demo",
+    ctaHref: "/request-tutor",
     priority: 1,
     isPublished: true,
     isPinned: true,
-    publishAt: "2026-03-25T08:00:00.000Z",
-    expiresAt: "2026-06-30T20:00:00.000Z",
+    publishAt: null,
+    expiresAt: null,
   },
   {
-    id: "announcement-ielts-weekend-batch",
-    title: "New IELTS Weekend Batch",
+    id: "announcement-ielts-coaching",
+    title: "Personalized IELTS & Spoken English Coaching",
     message:
-      "Weekend IELTS preparation batch starts this month with focused speaking drills and timed writing feedback.",
-    ctaLabel: "View Courses",
+      "Target your required band with live speaking drills, essay feedback, and timed mock test reviews.",
+    ctaLabel: "Explore Languages",
     ctaHref: "/courses?category=language",
     priority: 2,
     isPublished: true,
     isPinned: false,
-    publishAt: "2026-03-28T08:00:00.000Z",
-    expiresAt: "2026-07-15T20:00:00.000Z",
+    publishAt: null,
+    expiresAt: null,
   },
   {
-    id: "announcement-parent-orientation",
-    title: "Parent Orientation Session",
+    id: "announcement-parent-progress",
+    title: "Weekly Progress Briefings For Parents",
     message:
-      "Join our monthly parent orientation to review progress reports, class schedules, and communication guidelines.",
-    ctaLabel: "See Admissions Guide",
-    ctaHref: "/admissions",
+      "Stay informed every week with tutor updates, homework tracking, and exam readiness checkpoints.",
+    ctaLabel: "Request a Tutor",
+    ctaHref: "/request-tutor",
     priority: 3,
     isPublished: true,
     isPinned: false,
-    publishAt: "2026-03-30T09:00:00.000Z",
-    expiresAt: "2026-06-01T20:00:00.000Z",
+    publishAt: null,
+    expiresAt: null,
   },
 ];

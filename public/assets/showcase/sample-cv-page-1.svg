@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1120" width="800" height="1120">
+  <rect width="800" height="1120" fill="#ffffff" />
+  <rect width="800" height="175" fill="#001d3d" />
+  <rect y="175" width="800" height="6" fill="#eaaa00" />
+
+  <text x="56" y="76" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#ffffff">Dr. Zainab Mehmood</text>
+  <text x="56" y="108" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#eaaa00">SENIOR O/A LEVEL SCIENCES &amp; STEM MENTOR</text>
+  <text x="56" y="140" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#cbd5e1">PhD Molecular Biology  •  Cambridge Certified Educator  •  Islamabad / Online Worldwide</text>
+
+  <text x="56" y="232" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="800" letter-spacing="2" fill="#002855">PROFESSIONAL SUMMARY</text>
+  <line x1="56" y1="244" x2="744" y2="244" stroke="#cbd5e1" stroke-width="1.5" />
+  <text x="56" y="274" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#334155">Dedicated science educator with 9+ years of online and classroom mentoring across IGCSE,</text>
+  <text x="56" y="296" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#334155">Cambridge O/A Levels, and IB Diploma tracks. Guided 180+ international students in the</text>
+  <text x="56" y="318" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#334155">UK, UAE, Saudi Arabia, and Canada with a 93% A* / A exam distinction record.</text>
+
+  <text x="56" y="378" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="800" letter-spacing="2" fill="#002855">EDUCATION &amp; ACADEMIC CREDENTIALS</text>
+  <line x1="56" y1="390" x2="744" y2="390" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <text x="56" y="424" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#001d3d">PhD in Molecular Biology</text>
+  <text x="744" y="424" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#b38200">2020</text>
+  <text x="56" y="446" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#475569">Quaid-i-Azam University, Islamabad — Published 6 peer-reviewed research papers</text>
+
+  <text x="56" y="488" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#001d3d">MPhil in Biochemistry</text>
+  <text x="744" y="488" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#b38200">2016</text>
+  <text x="56" y="510" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#475569">Lahore University of Management Sciences (LUMS) — Dean's Honor Roll</text>
+
+  <text x="56" y="552" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#001d3d">Cambridge Assessment International Education — Certified Examiner</text>
+  <text x="744" y="552" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#b38200">2022</text>
+  <text x="56" y="574" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#475569">IGCSE Biology (0610) &amp; O/A Level Chemistry (5070 / 9701) Syllabus Specialist</text>
+
+  <text x="56" y="636" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="800" letter-spacing="2" fill="#002855">TEACHING EXPERIENCE</text>
+  <line x1="56" y1="648" x2="744" y2="648" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <text x="56" y="682" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#001d3d">Senior STEM Mentor — Scholarlink Online Tutors</text>
+  <text x="744" y="682" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#b38200">2021 – Present</text>
+  <text x="72" y="708" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#334155">• Delivered 1-on-1 live online tutoring in IGCSE/A-Level Biology &amp; Chemistry across 9 timezones.</text>
+  <text x="72" y="732" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#334155">• Designed topical past-paper packs with examiner report insights and live marking-scheme drills.</text>
+  <text x="72" y="756" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#334155">• Maintained monthly structured parent progress dashboards and mock exam diagnostics.</text>
+
+  <text x="56" y="806" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#001d3d">A-Level Sciences Lecturer — Beaconhouse International College</text>
+  <text x="744" y="806" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#b38200">2017 – 2021</text>
+  <text x="72" y="832" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#334155">• Led A-Level Biology laboratory practicals, coursework supervision, and exam bootcamps.</text>
+  <text x="72" y="856" font-family="Arial, Helvetica, sans-serif" font-size="13.5" fill="#334155">• Mentored 14 regional top-in-country Cambridge distinction award recipients.</text>
+
+  <text x="56" y="920" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="800" letter-spacing="2" fill="#002855">CORE COMPETENCIES</text>
+  <line x1="56" y1="932" x2="744" y2="932" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="56" y="950" width="146" height="32" rx="16" fill="#eff6ff" stroke="#bfdbfe" />
+  <text x="129" y="971" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#002855">IGCSE Biology</text>
+  <rect x="214" y="950" width="174" height="32" rx="16" fill="#eff6ff" stroke="#bfdbfe" />
+  <text x="301" y="971" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#002855">O/A Level Chemistry</text>
+  <rect x="400" y="950" width="150" height="32" rx="16" fill="#eff6ff" stroke="#bfdbfe" />
+  <text x="475" y="971" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#002855">IB Diploma STEM</text>
+  <rect x="562" y="950" width="170" height="32" rx="16" fill="#eff6ff" stroke="#bfdbfe" />
+  <text x="647" y="971" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#002855">Past Paper Mastery</text>
+
+  <text x="400" y="1084" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#94a3b8">Scholarlink Verified Tutor Curriculum Vitae  •  Page 1 of 2</text>
+</svg>

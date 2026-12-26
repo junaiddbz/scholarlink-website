@@ -1,21 +1,71 @@
-export type ReviewSource = "manual" | "google";
+export type ReviewSource = "manual" | "google" | "submitted";
 export type ReviewMediaType = "none" | "photo" | "video";
 
 export interface ReviewItem {
   id: string;
   authorName: string;
   authorRole: string;
+  location?: string | null;
   program: string;
+  courseId?: string | null;
+  courseTitle?: string | null;
+  teacherId?: string | null;
+  teacherName?: string | null;
   content: string;
   rating: 1 | 2 | 3 | 4 | 5;
+  teacherRating?: 1 | 2 | 3 | 4 | 5 | null;
   source: ReviewSource;
   mediaType: ReviewMediaType;
   mediaUrl?: string | null;
+  mediaStoragePath?: string | null;
+  isVerifiedGoogle?: boolean;
+  isInvitedFamily?: boolean;
+  showEmailPublicly?: boolean;
+  publicEmail?: string | null;
+  inviteId?: string | null;
+  reviewerUid?: string | null;
+  reviewerEmail?: string | null;
+  reviewerPhotoUrl?: string | null;
   isPublished: boolean;
   isFeatured: boolean;
   createdAt?: string;
   updatedAt?: string;
   updatedBy?: string | null;
+}
+
+export interface ReviewInvite {
+  token: string;
+  note?: string | null;
+  courseId?: string | null;
+  courseTitle?: string | null;
+  teacherId?: string | null;
+  teacherName?: string | null;
+  expectedRole?: "Parent" | "Student" | null;
+  createdBy?: string | null;
+  createdAt: string;
+  expiresAt: string;
+  usedAt?: string | null;
+  usedByReviewId?: string | null;
+}
+
+export function stripPrivateReviewFields(review: ReviewItem): ReviewItem {
+  const {
+    reviewerUid: _uid,
+    reviewerEmail: _email,
+    mediaStoragePath: _storagePath,
+    inviteId: _inviteId,
+    updatedBy: _updatedBy,
+    ...publicFields
+  } = review;
+  void _uid;
+  void _email;
+  void _storagePath;
+  void _inviteId;
+  void _updatedBy;
+  return {
+    ...publicFields,
+    publicEmail: review.showEmailPublicly ? (review.publicEmail ?? null) : null,
+  };
 }
 
 export const REVIEWS: ReviewItem[] = [
@@ -70,8 +120,8 @@ export const REVIEWS: ReviewItem[] = [
       "Weekly strategy sessions and timed mock analysis helped me raise my score. The instructors kept every step practical.",
     rating: 5,
     source: "manual",
-    mediaType: "photo",
-    mediaUrl: "https://placehold.co/1200x800/png?text=Student+Review+Media",
+    mediaType: "none",
+    mediaUrl: null,
     isPublished: true,
     isFeatured: true,
   },
@@ -84,8 +134,8 @@ export const REVIEWS: ReviewItem[] = [
       "The class routines improved my fluency and confidence in presentations. Weekly speaking checks kept me consistent.",
     rating: 5,
     source: "manual",
-    mediaType: "video",
-    mediaUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+    mediaType: "none",
+    mediaUrl: null,
     isPublished: true,
     isFeatured: true,
   },
@@ -98,8 +148,8 @@ export const REVIEWS: ReviewItem[] = [
       "My son now practices independently and submits assignments on time. The mentor communication with parents has been excellent.",
     rating: 5,
     source: "manual",
-    mediaType: "video",
-    mediaUrl: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    mediaType: "none",
+    mediaUrl: null,
     isPublished: true,
     isFeatured: false,
   },
@@ -112,8 +162,8 @@ export const REVIEWS: ReviewItem[] = [
       "My mock speaking recordings improved every week and the strategy sessions made my test day much easier.",
     rating: 5,
     source: "manual",
-    mediaType: "video",
-    mediaUrl: "https://www.youtube.com/watch?v=M7lc1UVf-VE",
+    mediaType: "none",
+    mediaUrl: null,
     isPublished: true,
     isFeatured: true,
   },
@@ -126,8 +176,8 @@ export const REVIEWS: ReviewItem[] = [
       "The weekly progress briefings helped us track exactly where improvement was happening in maths and science.",
     rating: 5,
     source: "manual",
-    mediaType: "video",
-    mediaUrl: "https://youtu.be/aqz-KE-bpKQ",
+    mediaType: "none",
+    mediaUrl: null,
     isPublished: true,
     isFeatured: false,
   },
@@ -140,8 +190,8 @@ export const REVIEWS: ReviewItem[] = [
       "My confidence in live conversations improved a lot, and role-play practice made interviews feel natural.",
     rating: 5,
     source: "manual",
-    mediaType: "video",
-    mediaUrl: "https://www.youtube.com/watch?v=ysz5S6PUM-U",
+    mediaType: "none",
+    mediaUrl: null,
     isPublished: true,
     isFeatured: false,
   },

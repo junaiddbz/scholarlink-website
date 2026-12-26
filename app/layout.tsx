@@ -1,25 +1,104 @@
-import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
-import { ThemeProvider } from "@/components/theme-provider";
-import { ScrollProgress } from "@/components/scroll-progress";
+import { ThemeProvider } from "@/components/layout/theme-provider";
+import { ScrollProgress } from "@/components/layout/scroll-progress";
+import { DesktopWhatsApp } from "@/components/layout/desktop-whatsapp";
+import { JsonLd } from "@/components/layout/json-ld";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_OG_IMAGE,
+  SITE_SHORT_NAME,
+  SITE_TITLE,
+  SITE_URL,
+  buildEducationalOrgJsonLd,
+} from "@/lib/seo";
 
-const montserrat = Montserrat({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
+  weight: "100 900",
+  style: "normal",
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const montserrat = localFont({
+  src: "./fonts/montserrat-latin.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-montserrat",
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#001d3d" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0a08" },
+  ],
+};
+
 export const metadata: Metadata = {
-  title: "Scholarlink Online Tutors | Global Digital Prospectus",
-  description: "Shaping Responsible, Globally-Minded Future Leaders. Expert online tutoring for GCC, UK, and Canada. Academic Tutoring & Skill Development.",
-  keywords: ["online tutoring", "education", "academic support", "IELTS", "mathematics", "science"],
-  authors: [{ name: "Scholarlink" }],
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: SITE_TITLE,
+    template: `%s | ${SITE_SHORT_NAME}`,
+  },
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "online tutoring",
+    "Scholarlink Online Tutors",
+    "online tutors UK",
+    "online tutors GCC",
+    "online tutors Canada",
+    "O Level online tutoring",
+    "A Level online tutoring",
+    "IGCSE tutors",
+    "IELTS preparation online",
+    "online Quran classes",
+    "coding courses for students",
+  ],
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "Scholarlink Online Tutors",
-    description: "Expert online tutoring with a 95% graduation rate",
     type: "website",
+    locale: "en_US",
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [
+      {
+        url: SITE_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Scholarlink Online Tutors — Learn Smarter, Build Brighter Futures",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [SITE_OG_IMAGE],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 };
 
@@ -30,10 +109,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${montserrat.variable} font-main antialiased selection:bg-accent/20 selection:text-primary`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{var t=localStorage.getItem('theme');var d=t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d){document.documentElement.classList.add('dark');}else{document.documentElement.classList.remove('dark');}}catch(e){}",
+          }}
+        />
+      </head>
+      <body className={`${inter.variable} ${montserrat.variable} font-main antialiased selection:bg-accent/20 selection:text-primary`}>
+        <JsonLd data={buildEducationalOrgJsonLd()} />
         <ThemeProvider>
           <ScrollProgress />
           {children}
+          <DesktopWhatsApp />
         </ThemeProvider>
       </body>
     </html>

@@ -1,10 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { signOut } from "firebase/auth";
-import { ArrowLeft, Moon, Sun } from "lucide-react";
-import { useTheme } from "@/components/theme-provider";
-import { clientAuth } from "@/lib/firebase-client";
+import { ArrowLeft, Loader2, Moon, Sun } from "lucide-react";
+import { useTheme } from "@/components/layout/theme-provider";
+import { signOutAdmin } from "@/lib/admin-client";
+import { PORTAL_ROUTES } from "@/lib/portal-routes";
 
 interface AdminTopbarProps {
   title: string;
@@ -22,9 +23,20 @@ export function AdminTopbar({
   showSignOut = false,
 }: AdminTopbarProps) {
   const { theme, toggleTheme } = useTheme();
+  const [signingOut, setSigningOut] = useState(false);
+
+  const handleSignOut = async () => {
+    if (signingOut) return;
+    setSigningOut(true);
+    try {
+      await signOutAdmin();
+    } finally {
+      window.location.assign(PORTAL_ROUTES.adminLogin);
+    }
+  };
 
   return (
-    <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary/15 bg-white/75 p-3 dark:border-white/15 dark:bg-slate-900/40">
+    <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary/15 bg-white/75 p-3 dark:border-white/15 dark:bg-[#16161b]">
       <div className="flex items-center gap-3">
         {backHref ? (
           <Link
@@ -56,10 +68,12 @@ export function AdminTopbar({
         {showSignOut ? (
           <button
             type="button"
-            className="rounded-xl border border-primary/20 px-4 py-2 text-xs font-bold text-primary transition hover:bg-primary hover:text-white dark:border-white/20 dark:text-slate-100 dark:hover:bg-white/10"
-            onClick={() => signOut(clientAuth)}
+            disabled={signingOut}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-primary/20 px-4 py-2 text-xs font-bold text-primary transition hover:bg-primary hover:text-white disabled:opacity-60 dark:border-amber-100/20 dark:text-stone-100 dark:hover:bg-white/10"
+            onClick={() => void handleSignOut()}
           >
-            Sign Out
+            {signingOut ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+            <span>{signingOut ? "Signing Out..." : "Sign Out"}</span>
           </button>
         ) : null}
       </div>

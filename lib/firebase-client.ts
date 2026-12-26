@@ -1,5 +1,10 @@
 import { getApps, initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import {
+  browserLocalPersistence,
+  getAuth,
+  setPersistence,
+  type Auth,
+} from "firebase/auth";
 
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -11,6 +16,20 @@ const firebaseConfig = {
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
 };
 
-const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+export const isFirebaseClientConfigured = Boolean(
+  firebaseConfig.apiKey && firebaseConfig.authDomain && firebaseConfig.projectId
+);
 
-export const clientAuth = getAuth(app);
+let clientAuthInstance: Auth | null = null;
+
+if (isFirebaseClientConfigured) {
+  const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+  clientAuthInstance = getAuth(app);
+  if (typeof window !== "undefined") {
+    void setPersistence(clientAuthInstance, browserLocalPersistence).catch(() => {
+      // Fallback to default persistence if browser storage is restricted
+    });
+  }
+}
+
+export const clientAuth: Auth | null = clientAuthInstance;

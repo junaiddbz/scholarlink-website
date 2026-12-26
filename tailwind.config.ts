@@ -28,7 +28,8 @@ const config: Config = {
         "card-bg": "#112240",
       },
       fontFamily: {
-        main: ["var(--font-montserrat)", "sans-serif"],
+        main: ["var(--font-inter)", "system-ui", "sans-serif"],
+        display: ["var(--font-montserrat)", "var(--font-inter)", "sans-serif"],
       },
       boxShadow: {
         "gold-glow":

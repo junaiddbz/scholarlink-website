@@ -19,7 +19,7 @@
 # production
 /build
 
-# misc
+# misc & editor files
 .DS_Store
 Thumbs.db
 Desktop.ini
@@ -30,19 +30,24 @@ Desktop.ini
 *.swp
 *.swo
 *.tmp
-*.pem
 
-# debug
+# debug logs
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# env files
+# env files & secrets (never commit!)
+.env
 .env*
 !.env.example
 !.env*.example
+*.pem
+*.key
+*firebase-adminsdk*.json
+*service-account*.json
+serviceAccountKey.json
 
 # vercel
 .vercel

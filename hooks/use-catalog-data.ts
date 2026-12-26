@@ -2,62 +2,57 @@
 
 import { useEffect, useState } from "react";
 import {
-  COURSE_CATEGORIES,
-  COURSES,
-  type Course,
-  type CourseCategoryMeta,
-} from "@/lib/courses";
+  normalizeToken,
+  PROGRAM_CATEGORIES,
+  PROGRAMS,
+  type Program,
+  type ProgramCategoryMeta,
+} from "@/lib/programs";
+import {
+  fetchWithPublicCache,
+  getPublicCache,
+  peekPublicCache,
+  setPublicCache,
+} from "@/hooks/public-data-cache";
 
 interface ApiResponse<T> {
   data: T;
 }
 
-const canonicalCategoryIds = COURSE_CATEGORIES.map((item) => item.id);
-
-const canonicalCategoryAliases: Record<string, string[]> = {
-  academic: ["academic", "tutoring"],
-  language: ["language", "ielts", "english", "arabic", "urdu"],
-  quran: ["quran", "quraan", "nazra", "hifz", "tafseer"],
-  computer: ["computer", "it", "programming", "automation", "machine-learning", "ai"],
-  media: ["media", "video", "photo", "editing", "graphic", "design", "marketing"],
-};
-
-function normalizeToken(value?: string | null) {
-  if (!value) {
-    return "";
-  }
-
-  return value
-    .toLowerCase()
-    .trim()
-    .replace(/&/g, " and ")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
+interface CatalogSnapshot {
+  categories: ProgramCategoryMeta[];
+  programs: Program[];
 }
+
+export interface InitialCatalogData {
+  categories?: ProgramCategoryMeta[];
+  programs?: Program[];
+}
+
+const CATALOG_CACHE_KEY = "public:catalog";
+
+const canonicalCategoryIds = new Set(PROGRAM_CATEGORIES.map((item) => item.id));
+
+const canonicalExactTitleMap = new Map(
+  PROGRAM_CATEGORIES.map((item) => [normalizeToken(item.title), item.id])
+);
 
 function resolveCanonicalCategoryId(rawId?: string | null, rawTitle?: string | null) {
   const idToken = normalizeToken(rawId);
-  const titleToken = normalizeToken(rawTitle);
-
-  if (canonicalCategoryIds.includes(idToken)) {
+  if (canonicalCategoryIds.has(idToken)) {
     return idToken;
   }
 
-  for (const canonicalId of canonicalCategoryIds) {
-    const aliases = canonicalCategoryAliases[canonicalId] ?? [canonicalId];
-    const matched = aliases.some(
-      (alias) => idToken.includes(alias) || titleToken.includes(alias)
-    );
-
-    if (matched) {
-      return canonicalId;
-    }
+  const titleToken = normalizeToken(rawTitle);
+  const exactTitleMatch = canonicalExactTitleMap.get(titleToken);
+  if (exactTitleMatch) {
+    return exactTitleMatch;
   }
 
   return null;
 }
 
-function normalizeFetchedCategories(items: CourseCategoryMeta[]) {
+function normalizeFetchedCategories(items: ProgramCategoryMeta[]) {
   const consumedCanonicalIds = new Set<string>();
   const rawToNormalizedId = new Map<string, string>();
 
@@ -84,53 +79,75 @@ function normalizeFetchedCategories(items: CourseCategoryMeta[]) {
   };
 }
 
-function normalizeFetchedCourses(items: Course[], rawToNormalizedId: Map<string, string>) {
+function normalizeFetchedPrograms(
+  items: Program[],
+  rawToNormalizedId: Map<string, string>
+) {
   return items.map((item) => {
     const mappedFromCategoryLookup = rawToNormalizedId.get(item.category);
-    const mappedCanonical = resolveCanonicalCategoryId(item.category, item.category);
+    if (mappedFromCategoryLookup) {
+      return { ...item, category: mappedFromCategoryLookup };
+    }
 
+    const mappedCanonical = resolveCanonicalCategoryId(item.category, item.category);
     return {
       ...item,
-      category: mappedFromCategoryLookup ?? mappedCanonical ?? item.category,
+      category: mappedCanonical ?? item.category,
     };
   });
 }
 
-const categoryOrderById = new Map(COURSE_CATEGORIES.map((item, index) => [normalizeToken(item.id), index]));
-const categoryOrderByTitle = new Map(COURSE_CATEGORIES.map((item, index) => [normalizeToken(item.title), index]));
+const categoryOrderById = new Map(
+  PROGRAM_CATEGORIES.map((item, index) => [normalizeToken(item.id), index])
+);
+const categoryOrderByTitle = new Map(
+  PROGRAM_CATEGORIES.map((item, index) => [normalizeToken(item.title), index])
+);
 
-const courseOrderById = new Map(COURSES.map((item, index) => [normalizeToken(item.id), index]));
-const courseOrderByTitle = new Map(COURSES.map((item, index) => [normalizeToken(item.title), index]));
+const programOrderById = new Map(
+  PROGRAMS.map((item, index) => [normalizeToken(item.id), index])
+);
+const programOrderByTitle = new Map(
+  PROGRAMS.map((item, index) => [normalizeToken(item.title), index])
+);
 
-function rankCategory(item: CourseCategoryMeta) {
+function rankCategory(item: ProgramCategoryMeta) {
+  if (typeof item.sortOrder === "number" && Number.isFinite(item.sortOrder)) {
+    return item.sortOrder;
+  }
+
   const idRank = categoryOrderById.get(normalizeToken(item.id));
   if (typeof idRank === "number") {
-    return idRank;
+    return idRank + 100;
   }
 
   const titleRank = categoryOrderByTitle.get(normalizeToken(item.title));
   if (typeof titleRank === "number") {
-    return titleRank;
+    return titleRank + 100;
   }
 
   return Number.MAX_SAFE_INTEGER;
 }
 
-function rankCourse(item: Course) {
-  const idRank = courseOrderById.get(normalizeToken(item.id));
+function rankProgram(item: Program) {
+  if (typeof item.sortOrder === "number" && Number.isFinite(item.sortOrder)) {
+    return item.sortOrder;
+  }
+
+  const idRank = programOrderById.get(normalizeToken(item.id));
   if (typeof idRank === "number") {
-    return idRank;
+    return idRank + 1000;
   }
 
-  const titleRank = courseOrderByTitle.get(normalizeToken(item.title));
+  const titleRank = programOrderByTitle.get(normalizeToken(item.title));
   if (typeof titleRank === "number") {
-    return titleRank;
+    return titleRank + 1000;
   }
 
   return Number.MAX_SAFE_INTEGER;
 }
 
-function sortCategoriesForDisplay(items: CourseCategoryMeta[]) {
+export function sortCategoriesForDisplay(items: ProgramCategoryMeta[]) {
   return [...items].sort((a, b) => {
     const rankDiff = rankCategory(a) - rankCategory(b);
     if (rankDiff !== 0) {
@@ -146,17 +163,11 @@ function sortCategoriesForDisplay(items: CourseCategoryMeta[]) {
   });
 }
 
-function sortCoursesForDisplay(items: Course[]) {
+export function sortProgramsForDisplay(items: Program[]) {
   return [...items].sort((a, b) => {
-    const rankDiff = rankCourse(a) - rankCourse(b);
+    const rankDiff = rankProgram(a) - rankProgram(b);
     if (rankDiff !== 0) {
       return rankDiff;
-    }
-
-    const categoryRankDiff = rankCategory({ id: a.category, title: a.category, description: "", badgeClassName: "" }) -
-      rankCategory({ id: b.category, title: b.category, description: "", badgeClassName: "" });
-    if (categoryRankDiff !== 0) {
-      return categoryRankDiff;
     }
 
     const titleDiff = a.title.localeCompare(b.title);
@@ -168,48 +179,96 @@ function sortCoursesForDisplay(items: Course[]) {
   });
 }
 
-export function useCatalogData() {
-  const [categories, setCategories] = useState<CourseCategoryMeta[]>(
-    sortCategoriesForDisplay(COURSE_CATEGORIES)
+export function buildNormalizedCatalogSnapshot(
+  rawCategories: ProgramCategoryMeta[],
+  rawPrograms: Program[]
+): CatalogSnapshot {
+  const normalizedCategories = normalizeFetchedCategories(rawCategories);
+  const sortedCategories = sortCategoriesForDisplay(normalizedCategories.categories);
+  const normalizedPrograms = normalizeFetchedPrograms(
+    rawPrograms,
+    normalizedCategories.rawToNormalizedId
   );
-  const [courses, setCourses] = useState<Course[]>(sortCoursesForDisplay(COURSES));
-  const [loading, setLoading] = useState(true);
+  return {
+    categories: sortedCategories,
+    programs: sortProgramsForDisplay(normalizedPrograms),
+  };
+}
+
+export function useCatalogData(initialData?: InitialCatalogData) {
+  const hasServerInitial = Boolean(
+    initialData?.categories?.length && initialData?.programs?.length
+  );
+
+  const [snapshot, setSnapshot] = useState<CatalogSnapshot>(() => {
+    if (hasServerInitial && initialData?.categories && initialData?.programs) {
+      return buildNormalizedCatalogSnapshot(
+        initialData.categories,
+        initialData.programs
+      );
+    }
+    const cached = peekPublicCache<CatalogSnapshot>(CATALOG_CACHE_KEY);
+    if (cached) {
+      return cached;
+    }
+    return {
+      categories: sortCategoriesForDisplay(PROGRAM_CATEGORIES),
+      programs: sortProgramsForDisplay(PROGRAMS),
+    };
+  });
+
+  const [loading, setLoading] = useState<boolean>(() => {
+    if (hasServerInitial) return false;
+    return !peekPublicCache<CatalogSnapshot>(CATALOG_CACHE_KEY);
+  });
   const [error, setError] = useState("");
 
   useEffect(() => {
+    if (hasServerInitial && initialData?.categories && initialData?.programs) {
+      const normalized = buildNormalizedCatalogSnapshot(
+        initialData.categories,
+        initialData.programs
+      );
+      setPublicCache(CATALOG_CACHE_KEY, normalized);
+      return;
+    }
+
+    const fresh = getPublicCache<CatalogSnapshot>(CATALOG_CACHE_KEY);
+    if (fresh) {
+      setSnapshot(fresh);
+      setLoading(false);
+      return;
+    }
+
     let isMounted = true;
 
     const load = async () => {
       try {
-        const [categoriesResponse, coursesResponse] = await Promise.all([
-          fetch("/api/categories"),
-          fetch("/api/courses"),
-        ]);
+        const next = await fetchWithPublicCache<CatalogSnapshot>(
+          CATALOG_CACHE_KEY,
+          async () => {
+            const [categoriesResponse, programsResponse] = await Promise.all([
+              fetch("/api/categories"),
+              fetch("/api/programs"),
+            ]);
+            const categoriesJson =
+              (await categoriesResponse.json()) as ApiResponse<ProgramCategoryMeta[]>;
+            const programsJson =
+              (await programsResponse.json()) as ApiResponse<Program[]>;
 
-        const categoriesJson = (await categoriesResponse.json()) as ApiResponse<CourseCategoryMeta[]>;
-        const coursesJson = (await coursesResponse.json()) as ApiResponse<Course[]>;
+            const rawCats = Array.isArray(categoriesJson.data)
+              ? categoriesJson.data
+              : PROGRAM_CATEGORIES;
+            const rawProgs = Array.isArray(programsJson.data)
+              ? programsJson.data
+              : PROGRAMS;
 
-        if (!isMounted) {
-          return;
-        }
-
-        if (Array.isArray(categoriesJson.data)) {
-          const normalizedCategories = normalizeFetchedCategories(categoriesJson.data);
-          const sortedCategories = sortCategoriesForDisplay(normalizedCategories.categories);
-          setCategories(sortedCategories);
-
-          if (Array.isArray(coursesJson.data)) {
-            const normalizedCourses = normalizeFetchedCourses(
-              coursesJson.data,
-              normalizedCategories.rawToNormalizedId
-            );
-            setCourses(sortCoursesForDisplay(normalizedCourses));
+            return buildNormalizedCatalogSnapshot(rawCats, rawProgs);
           }
-          return;
-        }
+        );
 
-        if (Array.isArray(coursesJson.data)) {
-          setCourses(sortCoursesForDisplay(coursesJson.data));
+        if (isMounted) {
+          setSnapshot(next);
         }
       } catch (err) {
         if (isMounted) {
@@ -227,7 +286,12 @@ export function useCatalogData() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [hasServerInitial, initialData?.categories, initialData?.programs]);
 
-  return { categories, courses, loading, error };
+  return {
+    categories: snapshot.categories,
+    programs: snapshot.programs,
+    loading,
+    error,
+  };
 }

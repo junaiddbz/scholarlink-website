@@ -1,161 +1,120 @@
-# Scholarlink Website (Next.js)
+# Scholarlink Online Tutors (Next.js 15)
 
-Scholarlink is a production-style Next.js 15 website with Firebase-backed admin content management.
+Full-stack production web application for **Scholarlink Online Tutors** — combining an editorial parent-facing marketing site, ISR + SWR Firestore-backed catalog, Google-verified parent/student reviews with Cloudinary media uploads, a Google-verified Tutor Portal, a 2-step "Become a Tutor" application funnel with mandatory CV uploads, and a mobile-first Admin Studio.
 
 **Live Site:** https://scholarlinktutors.com
 
-It includes public pages for courses, faculty, admissions, reviews, and homepage announcements, plus a protected admin module for managing categories, courses, faculty, reviews, and announcements.
+---
 
 ## Tech Stack
 
-- Next.js 15 (App Router)
-- React 19 + TypeScript
-- Tailwind CSS
-- Framer Motion
-- Firebase Auth (client)
-- Firebase Admin + Firestore (server)
+- **Framework:** Next.js 15 (App Router + Turbopack dev) · React 19 · TypeScript
+- **Styling & Motion:** Tailwind CSS v3 · Framer Motion (`LazyMotion`) · Lucide Icons · Custom Light Mode & Warm Obsidian / Champagne Gold Dark Mode
+- **Fonts:** Self-hosted `Inter` & `Montserrat` variable `.woff2` (`next/font/local`)
+- **Database & Auth:** Firebase Auth (Google Sign-In + Email/Password for allowlisted Admins; Google Sign-In for Reviewers, Tutors & Applicants) · Firebase Admin SDK (3-hour HttpOnly session cookies) · Cloud Firestore
+- **Media & Document Storage:** Cloudinary signed direct uploads (review photos/videos, tutor photos, course syllabus PDFs, and applicant CV documents)
 
-## Features
+---
 
-- Responsive marketing site with animated sections and modals
-- Admin authentication with email allowlist
-- Firestore-backed CRUD for:
-- Course categories
-- Courses
-- Faculty
-- Reviews (with photo/video/YouTube support)
-- Homepage announcements (publish/schedule/expiry)
-- Preview-before-commit admin flow for content safety
-- Firestore read optimizations:
-- Query-side filtering for active/published data
-- Short-lived read cache
-- Cache invalidation on writes
+## Key Features & Routes
+
+### Public Site (`app/(site)/`)
+- `/` — Multi-video hero reel, kinetic trust ribbon, rotating announcements, Academic Tutoring & Specialized Courses showcase, Academy Heads leadership section, verified family reviews, and scroll-linked Admissions timeline.
+- `/academic-tutoring` & `/courses` — Filterable tutoring & specialized course catalog with detail modals, downloadable branded syllabus PDFs, and `ItemList` JSON-LD.
+- `/tutors` & `/tutors/[id]` — Vetted Lead Tutors & Subject Tutors directory plus dedicated tutor profile pages with qualifications, verified review stats, CV previews, and `Person` JSON-LD.
+- `/reviews` & `/leave-review` — Verified parent/student testimonials with photo/video/YouTube media, `AggregateRating` JSON-LD, and Google-authenticated review submission (including single-use admin invite links).
+- `/admissions` & `/request-tutor` — Rolling admissions guide, `FAQPage` JSON-LD, and 3-step tutor request form with 1-tap WhatsApp follow-up.
+- `/become-a-tutor` — Simplified 2-step Google-authenticated tutor application funnel with mandatory CV document upload (PDF/Word/Image) or CV/LinkedIn link, live hiring strip, and "Also Submit on WhatsApp" fast-track.
+- `/about` & `/privacy` — Academy overview and privacy policy.
+
+### Internal Portals (`app/portal/`)
+- `/portal` — Unified portal launcher (`noindex`, disallowed in `robots.txt`).
+- `/portal/tutor` — Google-authenticated self-service portal locked to each tutor's admin-registered `accountEmail`.
+- `/portal/admin` & `/portal/admin/login` — Mobile-first Admin Studio secured by HttpOnly 3-hour session cookies (`ADMIN_EMAILS` allowlist with Google Sign-In + Email/Password + Forgot Password). Includes swipe-enabled mobile navigation, live pending badges, tutor request desk, review moderation & invite links, announcements, programs & PDF syllabi, tutor ranking & approval diffs, and recruitment applications with Hiring Settings and authenticated CV previews.
+
+---
 
 ## Project Structure
 
 ```text
-scholarlink-next/
-	app/
-		admin/
-		admissions/
-		api/
-		courses/
-		experts/
-		reviews/
-		layout.tsx
-		page.tsx
-	components/
-		admin/
-		announcement-rail.tsx
-		course-*.tsx
-		faculty*.tsx
-		review-*.tsx
-	hooks/
-		use-announcements-data.ts
-		use-catalog-data.ts
-		use-faculty-data.ts
-		use-reviews-data.ts
-	lib/
-		admin-auth.ts
-		admin-client.ts
-		announcements.ts
-		catalog-store.ts
-		courses.ts
-		faculty.ts
-		firebase-admin.ts
-		firebase-client.ts
-		reviews.ts
-	scripts/
-		seed-firestore-runonce.ts
+Scholarlink/
+├── app/
+│   ├── (site)/                 # Public App Router pages + loading.tsx
+│   ├── portal/                 # Unified Portal Hub, Tutor Portal, Admin Studio & Login
+│   ├── api/                    # Public & Admin API routes (sessions, CRUD, signed uploads, PDF/CV proxies)
+│   ├── fonts/                  # Self-hosted Inter & Montserrat .woff2
+│   └── manifest.ts / robots.ts / sitemap.ts
+├── components/
+│   ├── layout/                 # Header, Footer, PageBanner, MobileBar, ScrollProgress, ThemeProvider, JsonLd
+│   ├── home/                   # Hero, HomeAmbientShell, TrustRibbon, AnnouncementRail, ProgramCatalog, ReviewTeaser, Admissions
+│   ├── programs/               # ProgramHub, ProgramCard, ProgramFilters, ProgramModal
+│   ├── tutors/                 # Tutors, TutorsView, TutorCard, TutorProfileView, TutorUpdateForm, BecomeTutorView
+│   ├── reviews/                # ReviewsView, ReviewCard, ReviewModal, LeaveReviewForm
+│   ├── admissions/             # AdmissionsHub, AdmissionsFaq, TutorRequestForm
+│   ├── about/                  # AboutView
+│   ├── portal/                 # PortalHub
+│   └── admin/                  # AdminShell, AdminGuard, AdminContext, EditorDrawer, Panels
+├── hooks/                      # Shared client SWR data hooks (public-data-cache)
+├── lib/
+│   ├── store/                  # Modular Firestore stores + globalThis SWR cache with on-demand revalidatePath
+│   ├── admin-auth.ts           # HttpOnly session cookies, ADMIN_EMAILS allowlist & Google token verification
+│   ├── cloudinary.ts           # Signed image/video/PDF/CV uploads & raw download signing
+│   └── programs.ts / tutors.ts / reviews.ts / announcements.ts / seo.ts / portal-routes.ts
+└── public/
+    └── assets/                 # brand/, hero/, placeholders/, docs/
 ```
 
-## Environment Variables
+---
 
-Create a local env file (for example `.env.local`) with your Firebase values.
+## Environment Variables (`.env.local` / Vercel)
 
-### Client Firebase
+Never commit `.env.local` or service-account JSON files. Configure all variables below in `.env.local` locally and in **Vercel → Project Settings → Environment Variables** for production:
 
+### Firebase Client (`NEXT_PUBLIC_*`)
 - `NEXT_PUBLIC_FIREBASE_API_KEY`
 - `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`
 - `NEXT_PUBLIC_FIREBASE_PROJECT_ID`
 - `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`
 - `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`
 - `NEXT_PUBLIC_FIREBASE_APP_ID`
-- `NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID` (optional)
+- `NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID` *(optional)*
+- `NEXT_PUBLIC_GOOGLE_REVIEW_URL` *(optional Google Business Profile review link)*
 
-### Server Firebase Admin
-
+### Firebase Admin (Server-Only)
 - `FIREBASE_PROJECT_ID`
 - `FIREBASE_CLIENT_EMAIL`
-- `FIREBASE_PRIVATE_KEY` (newline-preserved key)
+- `FIREBASE_PRIVATE_KEY` *(wrap in double quotes with `\n` preserved)*
 
-### Admin Access
+### Admin Allowlist (Server-Only)
+- `ADMIN_EMAILS` *(comma-separated allowlist of authorized admin emails — works with both **Continue with Google** and Email/Password)*
 
-- `ADMIN_EMAILS` (comma-separated allowlist)
+### Cloudinary Signed Uploads (Server-Only)
+- `CLOUDINARY_CLOUD_NAME`
+- `CLOUDINARY_API_KEY`
+- `CLOUDINARY_API_SECRET`
 
-### Optional Runtime Controls
+### Optional Server Cache Controls
+- `CATALOG_READ_CACHE_TTL_MS` *(default `60000` — 60s fresh window)*
+- `CATALOG_READ_STALE_TTL_MS` *(default `300000` — 5 min stale-while-revalidate window)*
+- `CATALOG_FALLBACK_MODE` *(default `bootstrap-only`)*
 
-- `CATALOG_READ_CACHE_TTL_MS` (default `30000`)
-- `CATALOG_FALLBACK_MODE` (`bootstrap-only` by default)
+---
 
-## Local Development
+## Local Development & Verification
 
 ```bash
 npm install
 npm run dev
 ```
 
-Default local URL: `http://localhost:3000`.
-If port 3000 is in use, Next.js will automatically choose another port.
-
-## Seed Firestore Data
-
-Run once:
+Run checks before deploying:
 
 ```bash
-npm run seed:runonce
-```
-
-Force re-seed:
-
-```bash
-npm run seed:runonce:force
-```
-
-The seed script populates categories, courses, faculty, reviews, and announcements.
-
-## Build and Validate
-
-```bash
+npx tsc --noEmit
 npm run lint
 npm run build
-npm run start
-```
-
-## Admin Module
-
-- Dashboard: `/admin`
-- Uses Firebase ID token auth and server-side allowlist checks
-- Content management pages are under `/app/admin/*`
-
-## GitHub Push Checklist
-
-Before first push:
-
-1. Confirm secrets are only in local env files.
-2. Confirm `.gitignore` excludes `.env*`, `.next`, `node_modules`, and local OS/editor artifacts.
-3. Run lint and build locally.
-4. Initialize git and commit.
-
-```bash
-git init
-git add .
-git commit -m "Initial commit"
-git branch -M main
-git remote add origin <your-repo-url>
-git push -u origin main
 ```
 
 ## License
 
-Private - Scholarlink Online Tutors
+All rights reserved — Scholarlink Online Tutors. Source code may be viewed for portfolio review only; redistribution or commercial reuse without written permission is prohibited.

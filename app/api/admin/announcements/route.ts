@@ -6,7 +6,19 @@ import {
   upsertAnnouncement,
 } from "@/lib/catalog-store";
 import { requireAdmin } from "@/lib/admin-auth";
-import type { AnnouncementItem } from "@/lib/announcements";
+import type {
+  AnnouncementCtaStyle,
+  AnnouncementItem,
+} from "@/lib/announcements";
+
+function normalizeCtaStyle(
+  value?: string | null
+): AnnouncementCtaStyle | null {
+  if (value === "primary" || value === "accent" || value === "whatsapp") {
+    return value;
+  }
+  return null;
+}
 
 function normalizeOptionalText(value?: string | null) {
   const trimmed = value?.trim();
@@ -77,6 +89,8 @@ export async function POST(request: NextRequest) {
 
     const ctaLabel = normalizeOptionalText(payload.ctaLabel);
     const ctaHref = normalizeOptionalText(payload.ctaHref);
+    const ctaStyle =
+      ctaLabel && ctaHref ? normalizeCtaStyle(payload.ctaStyle) : null;
 
     if (Boolean(ctaLabel) !== Boolean(ctaHref)) {
       return NextResponse.json(
@@ -114,6 +128,7 @@ export async function POST(request: NextRequest) {
       message,
       ctaLabel,
       ctaHref,
+      ctaStyle,
       priority: normalizePriority(payload.priority),
       isPublished: payload.isPublished ?? true,
       isPinned: payload.isPinned ?? false,
