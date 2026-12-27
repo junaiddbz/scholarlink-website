@@ -66,55 +66,6 @@ Scholarlink/
 
 ---
 
-## Environment Variables (`.env.local` / Vercel)
-
-Never commit `.env.local` or service-account JSON files. Configure all variables below in `.env.local` locally and in **Vercel → Project Settings → Environment Variables** for production:
-
-### Firebase Client (`NEXT_PUBLIC_*`)
-- `NEXT_PUBLIC_FIREBASE_API_KEY`
-- `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`
-- `NEXT_PUBLIC_FIREBASE_PROJECT_ID`
-- `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`
-- `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`
-- `NEXT_PUBLIC_FIREBASE_APP_ID`
-- `NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID` *(optional)*
-- `NEXT_PUBLIC_GOOGLE_REVIEW_URL` *(optional Google Business Profile review link)*
-
-### Firebase Admin (Server-Only)
-- `FIREBASE_PROJECT_ID`
-- `FIREBASE_CLIENT_EMAIL`
-- `FIREBASE_PRIVATE_KEY` *(wrap in double quotes with `\n` preserved)*
-
-### Admin Allowlist (Server-Only)
-- `ADMIN_EMAILS` *(comma-separated allowlist of authorized admin emails — works with both **Continue with Google** and Email/Password)*
-
-### Cloudinary Signed Uploads (Server-Only)
-- `CLOUDINARY_CLOUD_NAME`
-- `CLOUDINARY_API_KEY`
-- `CLOUDINARY_API_SECRET`
-
-### Optional Server Cache Controls
-- `CATALOG_READ_CACHE_TTL_MS` *(default `60000` — 60s fresh window)*
-- `CATALOG_READ_STALE_TTL_MS` *(default `300000` — 5 min stale-while-revalidate window)*
-- `CATALOG_FALLBACK_MODE` *(default `bootstrap-only`)*
-
----
-
-## Local Development & Verification
-
-```bash
-npm install
-npm run dev
-```
-
-Run checks before deploying:
-
-```bash
-npx tsc --noEmit
-npm run lint
-npm run build
-```
-
 ## License
 
 All rights reserved — Scholarlink Online Tutors. Source code may be viewed for portfolio review only; redistribution or commercial reuse without written permission is prohibited.
