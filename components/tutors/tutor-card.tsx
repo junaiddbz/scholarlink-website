@@ -13,6 +13,7 @@ import Link from "next/link";
 import type { TutorReviewStats } from "@/lib/tutor-reviews";
 import {
   getTutorDegree,
+  getTutorHref,
   getTutorImage,
   getTutorName,
   getTutorRole,
@@ -32,6 +33,8 @@ interface TutorCardProps {
   reviewStats?: TutorReviewStats;
   /** Optional count of active programs taught by this tutor */
   programCount?: number;
+  /** Optional explicit canonical href (disambiguated across full roster) */
+  profileHref?: string;
 }
 
 export function TutorCard({
@@ -40,6 +43,7 @@ export function TutorCard({
   surface = "white",
   reviewStats,
   programCount = 0,
+  profileHref: explicitProfileHref,
 }: TutorCardProps) {
   const name = getTutorName(tutor);
   const role = getTutorRole(tutor);
@@ -59,7 +63,7 @@ export function TutorCard({
   );
   const hasCv = Boolean(tutor.cvImages && tutor.cvImages.length > 0);
   const hasVideo = Boolean(getYouTubeEmbedUrl(tutor.introVideoUrl));
-  const profileHref = `/tutors/${encodeURIComponent(tutor.id)}`;
+  const profileHref = explicitProfileHref ?? getTutorHref(tutor);
 
   return (
     <Link

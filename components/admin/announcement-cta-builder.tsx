@@ -22,6 +22,8 @@ import {
   type Program,
   type ProgramCategoryMeta,
 } from "@/lib/programs";
+import { getProgramHref } from "@/lib/program-seo";
+import { getCourseCategoryHubHref } from "@/lib/seo-hubs";
 
 type BuilderMode = "auto" | "site" | "whatsapp" | "custom";
 
@@ -139,7 +141,9 @@ export function AnnouncementCtaBuilder({
     for (const cat of categories) {
       if (cat.isArchived) continue;
       if (inferCategoryProgramType(cat) !== "course") continue;
-      const href = `/courses?category=${encodeURIComponent(cat.id)}`;
+      const href =
+        getCourseCategoryHubHref(cat.id) ??
+        `/courses?category=${encodeURIComponent(cat.id)}`;
       if (!map.has(href)) {
         map.set(href, {
           href,
@@ -153,11 +157,9 @@ export function AnnouncementCtaBuilder({
 
     for (const program of programs) {
       if (program.isArchived || program.isDraft) continue;
-      const type = inferProgramType(program, catMap.get(program.category));
-      const href =
-        type === "tutoring"
-          ? `/academic-tutoring?program=${encodeURIComponent(program.id)}`
-          : `/courses?course=${encodeURIComponent(program.id)}`;
+      const meta = catMap.get(program.category);
+      const type = inferProgramType(program, meta);
+      const href = getProgramHref(program, meta, programs);
       if (!map.has(href)) {
         map.set(href, {
           href,

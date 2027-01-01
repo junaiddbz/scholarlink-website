@@ -9,6 +9,7 @@ import { getTutorReviewStats } from "@/lib/tutor-reviews";
 import {
   getTutorDegree,
   getTutorExpertise,
+  getTutorHref,
   getTutorLanguages,
   getTutorName,
   getTutorRole,
@@ -197,6 +198,7 @@ export function TutorsView({
                     key={tutor.id || tutor.name}
                     tutor={tutor}
                     showGroupBadge
+                    profileHref={getTutorHref(tutor, allTutors)}
                     reviewStats={reviewStatsByTutor.get(tutor.id)}
                     programCount={
                       assignedProgramTitlesByTutor.get(tutor.id)?.length ?? 0
@@ -238,6 +240,7 @@ export function TutorsView({
                   <TutorCard
                     key={tutor.id || tutor.name}
                     tutor={tutor}
+                    profileHref={getTutorHref(tutor, allTutors)}
                     reviewStats={reviewStatsByTutor.get(tutor.id)}
                     programCount={
                       assignedProgramTitlesByTutor.get(tutor.id)?.length ?? 0
@@ -266,6 +269,7 @@ export function TutorsView({
                     key={tutor.id || tutor.name}
                     tutor={tutor}
                     surface="tinted"
+                    profileHref={getTutorHref(tutor, allTutors)}
                     reviewStats={reviewStatsByTutor.get(tutor.id)}
                     programCount={
                       assignedProgramTitlesByTutor.get(tutor.id)?.length ?? 0

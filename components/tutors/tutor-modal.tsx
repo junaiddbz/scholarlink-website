@@ -27,6 +27,7 @@ import {
   type Program,
   type ProgramCategoryMeta,
 } from "@/lib/programs";
+import { getProgramHref } from "@/lib/program-seo";
 import type { ReviewItem } from "@/lib/reviews";
 import {
   getTutorAvailability,
@@ -506,14 +507,11 @@ export function TutorModal({
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {assignedPrograms.map((program) => {
-                          const pType = inferProgramType(
+                          const href = getProgramHref(
                             program,
-                            categoryMap.get(program.category)
+                            categoryMap.get(program.category),
+                            programs
                           );
-                          const href =
-                            pType === "tutoring"
-                              ? `/academic-tutoring?program=${encodeURIComponent(program.id)}`
-                              : `/courses?course=${encodeURIComponent(program.id)}`;
                           return (
                             <Link
                               key={program.id}

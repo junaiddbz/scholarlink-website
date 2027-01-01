@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { TutorRequestForm } from "@/components/admissions/tutor-request-form";
 import { JsonLd } from "@/components/layout/json-ld";
 import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
@@ -7,9 +6,9 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 export const revalidate = 60;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Request a Tutor",
+  title: "Book a Free Demo",
   description:
-    "Request a specialized online tutor and book a free trial demo class with Scholarlink. Personalized 1-on-1 coaching across UK, GCC, Canada, and global timezones.",
+    "Get matched with a vetted 1-on-1 online tutor in under 60 seconds and book a free live trial demo class across UK, GCC, Canada, and Pakistan timezones.",
   path: "/request-tutor",
   keywords: [
     "request online tutor",
@@ -30,15 +29,7 @@ export default function RequestTutorPage() {
         ])}
       />
 
-      <Suspense
-        fallback={
-          <div className="bg-[#001d3d] py-32 text-center text-sm text-slate-300">
-            Loading tutor request form...
-          </div>
-        }
-      >
-        <TutorRequestForm />
-      </Suspense>
+      <TutorRequestForm />
     </>
   );
 }

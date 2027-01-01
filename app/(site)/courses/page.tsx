@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { ProgramHub } from "@/components/programs/program-hub";
 import { JsonLd } from "@/components/layout/json-ld";
 import { readCategories, readPrograms } from "@/lib/store/catalog";
@@ -21,17 +20,19 @@ import {
 export const revalidate = 60;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Online Courses — Computer, Languages, Quran & Creative Media",
+  title: "Online Courses",
   description:
-    "Explore Scholarlink's structured online courses in Computer & Coding (Python, AI, ML, Robotics), Languages & IELTS, Quran & Nazra, Graphic Design (Canva & Adobe), and Video Editing with syllabus PDFs.",
+    "Live online courses in AI, Machine Learning, Python, English, IELTS, Urdu, Quran & Creative Media with syllabus PDFs and a free live demo class.",
   path: "/courses",
   keywords: [
+    "online courses",
+    "online courses for AI",
+    "online tutoring English",
     "online computer courses",
     "IELTS preparation course online",
     "online Quran Nazra Hifz courses",
     "Python Java AI basics course online",
     "Canva graphic design video editing course",
-    "online skill courses for students",
   ],
 });
 
@@ -63,34 +64,26 @@ export default async function CoursesPage() {
       <JsonLd
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: "Courses", path: "/courses" },
+          { name: "Online Courses", path: "/courses" },
         ])}
       />
       <JsonLd
         data={buildProgramListJsonLd(coursePrograms, {
           name: "Scholarlink Online Courses",
           description:
-            "Structured online courses across Computer & Tech, Languages & IELTS, Quran Studies, and Video & Photo Editing.",
-          basePath: "/courses",
-          paramKey: "course",
+            "Structured online courses across Computer & AI, Languages & IELTS, Quran Studies, and Creative Media.",
+          categories,
+          allPrograms: programs,
         })}
       />
 
-      <Suspense
-        fallback={
-          <div className="bg-[#001d3d] py-32 text-center text-sm text-slate-300">
-            Loading courses...
-          </div>
-        }
-      >
-        <ProgramHub
-          mode="course"
-          initialCategories={categories}
-          initialPrograms={programs}
-          initialReviews={reviews}
-          initialTutors={tutors}
-        />
-      </Suspense>
+      <ProgramHub
+        mode="course"
+        initialCategories={categories}
+        initialPrograms={programs}
+        initialReviews={reviews}
+        initialTutors={tutors}
+      />
     </>
   );
 }

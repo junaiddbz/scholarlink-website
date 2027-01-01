@@ -78,6 +78,9 @@ export interface ProgramCustomField {
 
 export interface Program {
   id: string;
+  slug?: string;
+  seoTitle?: string;
+  seoDescription?: string;
   title: string;
   description: string;
   level: string;

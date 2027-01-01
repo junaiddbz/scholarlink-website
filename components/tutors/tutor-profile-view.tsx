@@ -30,11 +30,13 @@ import {
   type Program,
   type ProgramCategoryMeta,
 } from "@/lib/programs";
+import { getProgramHref } from "@/lib/program-seo";
 import type { ReviewItem } from "@/lib/reviews";
 import { getTutorReviewStats } from "@/lib/tutor-reviews";
 import {
   getTutorDegree,
   getTutorGroupLabel,
+  getTutorHref,
   getTutorImage,
   getTutorName,
   getTutorRole,
@@ -46,6 +48,7 @@ import { cn } from "@/lib/utils";
 
 interface TutorProfileViewProps {
   tutor: TutorMember;
+  canonicalPath?: string;
   programs: Program[];
   categories: ProgramCategoryMeta[];
   reviews: ReviewItem[];
@@ -64,6 +67,7 @@ function formatPhoneDigitsForWhatsApp(phone: string): string {
 
 export function TutorProfileView({
   tutor,
+  canonicalPath,
   programs,
   categories,
   reviews,
@@ -206,10 +210,11 @@ export function TutorProfileView({
   );
 
   const handleShare = async () => {
+    const resolvedPath = canonicalPath ?? getTutorHref(tutor);
     const shareUrl =
       typeof window !== "undefined"
-        ? `${window.location.origin}/tutors/${encodeURIComponent(tutor.id)}`
-        : `/tutors/${encodeURIComponent(tutor.id)}`;
+        ? `${window.location.origin}${resolvedPath}`
+        : resolvedPath;
 
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
@@ -627,18 +632,13 @@ export function TutorProfileView({
 
                   <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
                     {assignedPrograms.map((program) => {
-                      const programType = inferProgramType(program);
-                      const baseHref =
-                        programType === "tutoring"
-                          ? "/academic-tutoring"
-                          : "/courses";
-                      const href = `${baseHref}?program=${encodeURIComponent(
-                        program.id
-                      )}`;
+                      const categoryMeta = categoryMap.get(program.category);
+                      const programType = inferProgramType(program, categoryMeta);
+                      const href = getProgramHref(program, categoryMeta, programs);
                       const catTitle =
                         programType === "tutoring"
                           ? "Academic Tutoring"
-                          : categoryMap.get(program.category)?.title || "Course";
+                          : categoryMeta?.title || "Course";
 
                       return (
                         <Link

@@ -43,14 +43,22 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
   title: {
     default: SITE_TITLE,
     template: `%s | ${SITE_SHORT_NAME}`,
   },
   description: SITE_DESCRIPTION,
   keywords: [
-    "online tutoring",
+    "Scholarlink",
     "Scholarlink Online Tutors",
+    "online tutoring",
+    "online tutoring in Urdu",
+    "online tutoring English",
+    "online tutoring IGCSE biology",
+    "online tutoring mathematics",
+    "mathematics online tutoring",
+    "online courses for AI",
     "online tutors UK",
     "online tutors GCC",
     "online tutors Canada",

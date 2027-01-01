@@ -12,12 +12,13 @@ import {
 export const revalidate = 60;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Reviews",
+  title: "Student & Parent Reviews",
   description:
-    "Read verified reviews and testimonials from students and parents across Scholarlink's Academic Tutoring, IELTS, Quran, and digital skills programs.",
+    "Read verified 5-star reviews from families across the UK, GCC, Canada, and Pakistan for Scholarlink's online tutoring, IGCSE, IELTS, Quran, and AI courses.",
   path: "/reviews",
   keywords: [
     "Scholarlink reviews",
+    "Scholarlink Online Tutors reviews",
     "online tutoring testimonials",
     "parent feedback online tutors",
     "student success stories",

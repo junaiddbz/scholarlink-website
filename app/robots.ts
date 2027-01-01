@@ -9,6 +9,11 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: ["/portal", "/portal/", "/api/"],
       },
+      {
+        userAgent: ["Googlebot", "Bingbot", "OAI-SearchBot", "PerplexityBot"],
+        allow: "/",
+        disallow: ["/portal", "/portal/", "/api/"],
+      },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,

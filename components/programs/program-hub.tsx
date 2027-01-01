@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import {
   ArrowRight,
@@ -20,6 +20,8 @@ import {
   type ProgramCategory,
   type ProgramCategoryMeta,
 } from "@/lib/programs";
+import { getProgramHref } from "@/lib/program-seo";
+import { COURSE_SEO_HUBS, TUTORING_SEO_HUBS } from "@/lib/seo-hubs";
 import { getCategoryIcon, getCategoryTheme } from "@/lib/program-themes";
 import { cn } from "@/lib/utils";
 import { PageBanner } from "@/components/layout/page-banner";
@@ -53,6 +55,35 @@ interface ProgramHubProps {
   initialTutors?: TutorMember[];
 }
 
+interface ProgramHubQueryParams {
+  type: string | null;
+  category: string | null;
+  q: string | null;
+  programId: string | null;
+}
+
+/**
+ * Isolated query-param reader wrapped in <Suspense fallback={null}> so the main
+ * ProgramHub renders 100% synchronously in SSR HTML (zero Suspense bailout).
+ */
+function ProgramHubQuerySync({
+  onParams,
+}: {
+  onParams: (params: ProgramHubQueryParams) => void;
+}) {
+  const searchParams = useSearchParams();
+  const type = searchParams.get("type");
+  const category = searchParams.get("category");
+  const q = searchParams.get("q");
+  const programId = searchParams.get("program") ?? searchParams.get("course");
+
+  useEffect(() => {
+    onParams({ type, category, q, programId });
+  }, [category, onParams, programId, q, type]);
+
+  return null;
+}
+
 export function ProgramHub({
   mode = "all",
   initialCategories,
@@ -66,12 +97,29 @@ export function ProgramHub({
   });
   const { reviews } = useReviewsData(initialReviews);
   const { tutors } = useTutorsData(initialTutors);
-  const searchParams = useSearchParams();
-  const requestedType = searchParams.get("type");
-  const requestedCategory = searchParams.get("category");
-  const requestedQuery = searchParams.get("q");
-  const requestedProgramId =
-    searchParams.get("program") ?? searchParams.get("course");
+
+  const [queryState, setQueryState] = useState<ProgramHubQueryParams>({
+    type: null,
+    category: null,
+    q: null,
+    programId: null,
+  });
+
+  const handleQuerySync = useCallback((next: ProgramHubQueryParams) => {
+    setQueryState((prev) =>
+      prev.type === next.type &&
+      prev.category === next.category &&
+      prev.q === next.q &&
+      prev.programId === next.programId
+        ? prev
+        : next
+    );
+  }, []);
+
+  const requestedType = queryState.type;
+  const requestedCategory = queryState.category;
+  const requestedQuery = queryState.q;
+  const requestedProgramId = queryState.programId;
 
   const fallbackCategory = ALL_CATEGORIES_ID as ProgramCategory;
   const requestedCategoryToken = normalizeToken(requestedCategory);
@@ -82,27 +130,29 @@ export function ProgramHub({
   ) as ProgramCategory;
 
   const [activeType, setActiveType] = useState<PillarFilter>(() =>
-    mode === "all" ? parsePillarParam(requestedType) : mode
+    mode === "all" ? "all" : mode
   );
-  const [activeCategory, setActiveCategory] = useState<ProgramCategory>(
-    mode === "tutoring"
-      ? fallbackCategory
-      : requestedCategoryToken
-        ? validRequestedCategory
-        : fallbackCategory
-  );
+  const [activeCategory, setActiveCategory] =
+    useState<ProgramCategory>(fallbackCategory);
   const [activeLevel, setActiveLevel] = useState<LevelFilterId>("all");
   const [activeCurriculum, setActiveCurriculum] =
     useState<CurriculumFilterId>("all");
-  const [searchQuery, setSearchQuery] = useState(() => requestedQuery?.trim() ?? "");
+  const [searchQuery, setSearchQuery] = useState("");
   const [selectedProgram, setSelectedProgram] = useState<Program | null>(null);
   const [lastSyncedQueryToken, setLastSyncedQueryToken] = useState("");
-  const [lastSyncedTypeParam, setLastSyncedTypeParam] = useState(
-    () => requestedType ?? ""
-  );
+  const [lastSyncedTypeParam, setLastSyncedTypeParam] = useState("");
+  const [lastSyncedSearchParam, setLastSyncedSearchParam] = useState("");
   const [deepLinkHandled, setDeepLinkHandled] = useState(false);
   const [hasInteractedMobileCategory, setHasInteractedMobileCategory] =
     useState(false);
+
+  useEffect(() => {
+    const incomingQ = requestedQuery?.trim() ?? "";
+    if (incomingQ && incomingQ !== lastSyncedSearchParam) {
+      setSearchQuery(incomingQ);
+      setLastSyncedSearchParam(incomingQ);
+    }
+  }, [lastSyncedSearchParam, requestedQuery]);
 
   const effectiveType: PillarFilter = mode === "all" ? activeType : mode;
   const basePath = mode === "tutoring" ? "/academic-tutoring" : "/courses";
@@ -500,11 +550,11 @@ export function ProgramHub({
         }
       : mode === "course"
         ? {
-            breadcrumbLabel: "Courses",
+            breadcrumbLabel: "Online Courses",
             eyebrow: "Structured Learning",
-            title: "Courses",
+            title: "Online Courses",
             description:
-              "Structured courses in Tech, Languages, Quran, and Creative Media.",
+              "Live online courses in AI, Coding, Languages, IELTS, Quran, and Creative Media.",
             searchPlaceholder: "Search courses, e.g. IELTS, Python, Canva, Nazra Quran, AI...",
             searchLabel: "Search courses",
           }
@@ -538,8 +588,18 @@ export function ProgramHub({
     </div>
   );
 
+  const dedicatedHubs =
+    mode === "tutoring"
+      ? TUTORING_SEO_HUBS
+      : mode === "course"
+        ? COURSE_SEO_HUBS
+        : [];
+
   return (
     <>
+      <Suspense fallback={null}>
+        <ProgramHubQuerySync onParams={handleQuerySync} />
+      </Suspense>
       <PageBanner
         breadcrumbLabel={bannerConfig.breadcrumbLabel}
         eyebrow={bannerConfig.eyebrow}
@@ -574,7 +634,7 @@ export function ProgramHub({
 
           {mode === "tutoring" ? (
             <p className="text-[11px] font-semibold tracking-wide text-slate-300/95 sm:text-xs">
-              <span className="text-white">O-Level, IGCSE / GCSE, A-Level, IB, School &amp; College</span>
+              <span className="text-white">O-Level, IGCSE / GCSE, A-Level, IB, Urdu &amp; English Medium</span>
             </p>
           ) : mode === "course" ? (
             <p className="text-[11px] font-semibold tracking-wide text-slate-300/95 sm:text-xs">
@@ -593,6 +653,24 @@ export function ProgramHub({
               </span>
             </p>
           )}
+
+          {dedicatedHubs.length > 0 ? (
+            <nav
+              aria-label="Dedicated specialty hubs"
+              className="flex flex-wrap items-center gap-1.5 pt-1"
+            >
+              {dedicatedHubs.map((hub) => (
+                <Link
+                  key={hub.slug}
+                  href={hub.path}
+                  className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-semibold text-slate-100 transition hover:border-accent/70 hover:bg-white/15 hover:text-accent"
+                >
+                  <span>{hub.shortLabel}</span>
+                  <ArrowRight className="h-3 w-3 opacity-80" />
+                </Link>
+              ))}
+            </nav>
+          ) : null}
         </div>
       </PageBanner>
 
@@ -740,6 +818,7 @@ export function ProgramHub({
                         key={program.id}
                         program={program}
                         categoryMeta={meta}
+                        href={getProgramHref(program, meta, programs)}
                         showCategoryLabel={false}
                         onViewDetails={handleOpenProgram}
                       />
@@ -780,6 +859,7 @@ export function ProgramHub({
                         key={program.id}
                         program={program}
                         categoryMeta={meta}
+                        href={getProgramHref(program, meta, programs)}
                         showCategoryLabel
                         onViewDetails={handleOpenProgram}
                       />
@@ -803,6 +883,7 @@ export function ProgramHub({
                         key={program.id}
                         program={program}
                         categoryMeta={meta}
+                        href={getProgramHref(program, meta, programs)}
                         showCategoryLabel={
                           effectiveType !== "tutoring" &&
                           (isSearching || activeCategory === ALL_CATEGORIES_ID)

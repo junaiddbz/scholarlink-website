@@ -27,6 +27,7 @@ export interface TutorSocialLinks {
 
 export interface TutorMember {
   id: string;
+  slug?: string | null;
   name: string | null;
   role: string | null;
   degree: string | null;
@@ -566,4 +567,106 @@ export function selectHomepageTutors(
 ): TutorMember[] {
   const active = tutors.filter((t) => !t.isArchived && !t.isDraft);
   return sortTutorsByRank(active).slice(0, limit);
+}
+
+/**
+ * Demo/showcase placeholder records (e.g. showcase-tutor-zainab) should stay
+ * out of sitemap.xml and /llms.txt so search engines only index real faculty.
+ */
+export function isDemoShowcaseTutor(tutor: Pick<TutorMember, "id">): boolean {
+  const id = (tutor.id ?? "").trim().toLowerCase();
+  return id.startsWith("showcase-") || id.startsWith("demo-") || id.startsWith("test-");
+}
+
+function slugifyTutorText(raw: string): string {
+  return raw
+    .toLowerCase()
+    .trim()
+    .replace(/^(ms|mr|mrs|dr|prof|sir|miss|hafiz|qari|qaria|ustad|ustada|maulana|maulvi)\.?\s+/i, "")
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/**
+ * Returns a clean, human-readable canonical URL slug for a tutor
+ * (e.g., "Ms. Fakeha Ali Khan" -> "fakeha-ali-khan").
+ * If `allTutors` is passed and two tutors share the same base slug,
+ * appends a deterministic short ID suffix to prevent collisions.
+ */
+export function getTutorSlug(
+  tutor: Pick<TutorMember, "id" | "name" | "slug">,
+  allTutors?: Array<Pick<TutorMember, "id" | "name" | "slug">>
+): string {
+  const explicit = tutor.slug?.trim();
+  const base = explicit
+    ? slugifyTutorText(explicit)
+    : slugifyTutorText(tutor.name ?? "") || slugifyTutorText(tutor.id) || tutor.id.toLowerCase();
+
+  if (!allTutors || allTutors.length <= 1) {
+    return base;
+  }
+
+  const collisions = allTutors.filter((item) => {
+    const itemExplicit = item.slug?.trim();
+    const itemBase = itemExplicit
+      ? slugifyTutorText(itemExplicit)
+      : slugifyTutorText(item.name ?? "") || slugifyTutorText(item.id) || item.id.toLowerCase();
+    return itemBase === base;
+  });
+
+  if (collisions.length <= 1) {
+    return base;
+  }
+
+  const suffix = tutor.id
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "")
+    .slice(0, 4);
+  return suffix ? `${base}-${suffix}` : base;
+}
+
+export function getTutorHref(
+  tutor: Pick<TutorMember, "id" | "name" | "slug">,
+  allTutors?: Array<Pick<TutorMember, "id" | "name" | "slug">>
+): string {
+  return `/tutors/${encodeURIComponent(getTutorSlug(tutor, allTutors))}`;
+}
+
+export function findTutorBySlugOrId(
+  tutors: TutorMember[],
+  rawParam: string
+): { tutor: TutorMember; canonicalSlug: string; matchedByLegacyId: boolean } | null {
+  let decoded = rawParam;
+  try {
+    decoded = decodeURIComponent(rawParam);
+  } catch {
+    decoded = rawParam;
+  }
+  const normalized = decoded.trim().toLowerCase();
+  if (!normalized) return null;
+
+  for (const item of tutors) {
+    const canonicalSlug = getTutorSlug(item, tutors);
+    if (canonicalSlug.toLowerCase() === normalized) {
+      return {
+        tutor: item,
+        canonicalSlug,
+        matchedByLegacyId: false,
+      };
+    }
+  }
+
+  for (const item of tutors) {
+    if (item.id.trim().toLowerCase() === normalized) {
+      const canonicalSlug = getTutorSlug(item, tutors);
+      return {
+        tutor: item,
+        canonicalSlug,
+        matchedByLegacyId: canonicalSlug.toLowerCase() !== normalized,
+      };
+    }
+  }
+
+  return null;
 }

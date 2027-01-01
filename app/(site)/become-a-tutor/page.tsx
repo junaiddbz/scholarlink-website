@@ -14,7 +14,7 @@ export const revalidate = 60;
 export const metadata: Metadata = buildPageMetadata({
   title: "Become a Tutor",
   description:
-    "Teach online with Scholarlink Online Tutors. Apply to mentor students across the GCC, UK, Canada, and worldwide in IGCSE, O/A Levels, IELTS, Quran, Coding, and Creative Media.",
+    "Teach online with Scholarlink Online Tutors across IGCSE, O/A Levels, IB, Maths, Sciences, IELTS, Quran, AI & Coding with flexible remote hours.",
   path: "/become-a-tutor",
   keywords: [
     "become an online tutor",

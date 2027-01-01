@@ -35,6 +35,30 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: "/experts",
+        destination: "/tutors",
+        permanent: true,
+      },
+      {
+        source: "/experts/:id",
+        destination: "/tutors/:id",
+        permanent: true,
+      },
+      {
+        source: "/tutor-portal",
+        destination: "/portal/tutor",
+        permanent: true,
+      },
+      {
+        source: "/programs",
+        destination: "/courses",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {

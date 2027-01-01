@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
@@ -44,8 +44,24 @@ import {
   type TutorRequestState,
 } from "@/lib/tutor-request";
 
-export function TutorRequestForm() {
-  const { categories, programs } = useCatalogData();
+interface TutorRequestQueryParams {
+  source: string;
+  sourceCourseId: string;
+  sourceCourseTitle: string;
+  sourceProgramType: string;
+  sourceTutorId: string;
+  sourceTutorName: string;
+}
+
+/**
+ * Isolated query-param reader inside <Suspense fallback={null}> so the main
+ * TutorRequestForm (including its <h1> PageBanner) renders cleanly in SSR HTML.
+ */
+function TutorRequestQuerySync({
+  onParams,
+}: {
+  onParams: (params: TutorRequestQueryParams) => void;
+}) {
   const searchParams = useSearchParams();
   const source = searchParams.get("source") || "request-tutor-direct";
   const sourceCourseId = searchParams.get("courseId") || "";
@@ -54,6 +70,61 @@ export function TutorRequestForm() {
   const sourceProgramType = (searchParams.get("programType") || "").toLowerCase();
   const sourceTutorId = searchParams.get("tutorId")?.trim() || "";
   const sourceTutorName = searchParams.get("tutorName")?.trim() || "";
+
+  useEffect(() => {
+    onParams({
+      source,
+      sourceCourseId,
+      sourceCourseTitle,
+      sourceProgramType,
+      sourceTutorId,
+      sourceTutorName,
+    });
+  }, [
+    onParams,
+    source,
+    sourceCourseId,
+    sourceCourseTitle,
+    sourceProgramType,
+    sourceTutorId,
+    sourceTutorName,
+  ]);
+
+  return null;
+}
+
+export function TutorRequestForm() {
+  const { categories, programs } = useCatalogData();
+  const [queryParams, setQueryParams] = useState<TutorRequestQueryParams>({
+    source: "request-tutor-direct",
+    sourceCourseId: "",
+    sourceCourseTitle: "",
+    sourceProgramType: "",
+    sourceTutorId: "",
+    sourceTutorName: "",
+  });
+
+  const handleQueryParams = useCallback((next: TutorRequestQueryParams) => {
+    setQueryParams((prev) =>
+      prev.source === next.source &&
+      prev.sourceCourseId === next.sourceCourseId &&
+      prev.sourceCourseTitle === next.sourceCourseTitle &&
+      prev.sourceProgramType === next.sourceProgramType &&
+      prev.sourceTutorId === next.sourceTutorId &&
+      prev.sourceTutorName === next.sourceTutorName
+        ? prev
+        : next
+    );
+  }, []);
+
+  const {
+    source,
+    sourceCourseId,
+    sourceCourseTitle,
+    sourceProgramType,
+    sourceTutorId,
+    sourceTutorName,
+  } = queryParams;
   const isCourseEnrollment = sourceProgramType === "course";
   const isTutoringInquiry = sourceProgramType === "tutoring";
 
@@ -155,13 +226,29 @@ export function TutorRequestForm() {
       // Ignore invalid localStorage draft
     }
 
-    if (detected.country || detected.timezone) {
-      setForm((prev) => ({
+    setForm((prev) => {
+      const mergedSubjects = sourceCourseTitle
+        ? Array.from(new Set([...prev.targetSubjects, sourceCourseTitle]))
+        : prev.targetSubjects;
+      return {
         ...prev,
+        schoolCurriculum:
+          prev.schoolCurriculum ||
+          (isCourseEnrollment ? COURSE_APPLICATION_TRACK : ""),
+        targetSubjects: mergedSubjects,
+        goals:
+          prev.goals ||
+          (sourceCourseTitle
+            ? isCourseEnrollment
+              ? `Interested in enrolling in ${sourceCourseTitle}.`
+              : `Looking for 1-on-1 tutoring for ${sourceCourseTitle}.`
+            : sourceTutorName
+              ? `Preferred tutor: ${sourceTutorName}.`
+              : ""),
         country: prev.country || detected.country || "",
         timezone: prev.timezone || detected.timezone || "",
-      }));
-    }
+      };
+    });
 
     fetch("/api/geo", { cache: "no-store" })
       .then((res) => (res.ok ? res.json() : null))
@@ -503,6 +590,9 @@ export function TutorRequestForm() {
 
   return (
     <>
+      <Suspense fallback={null}>
+        <TutorRequestQuerySync onParams={handleQueryParams} />
+      </Suspense>
       <PageBanner
         breadcrumbLabel={
           isCourseEnrollment ? "Book Course Demo" : "Request a Tutor"

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { ProgramHub } from "@/components/programs/program-hub";
 import { JsonLd } from "@/components/layout/json-ld";
 import { readCategories, readPrograms } from "@/lib/store/catalog";
@@ -21,17 +20,19 @@ import {
 export const revalidate = 60;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Academic Tutoring — IGCSE, O/A Levels, IB & School Tutors",
+  title: "Academic Tutoring",
   description:
-    "Personalized 1-on-1 online Academic Tutoring in Maths, Physics, Chemistry, Biology, English, Humanities, and virtually any school or college subject for IGCSE, O/A Levels, IB, US, and GCC students.",
+    "1-on-1 online tutoring for IGCSE, O/A Levels, IB, Maths, Biology, Chemistry, Physics, English & Urdu across UK, GCC, Canada & Pakistan. Book a free demo.",
   path: "/academic-tutoring",
   keywords: [
     "online academic tutoring",
+    "online tutoring",
+    "online tutoring IGCSE biology",
+    "online tutoring mathematics",
+    "online tutoring in Urdu",
     "IGCSE online tutors",
     "O Level A Level online tutoring",
     "IB online maths science tutor",
-    "1-on-1 school and college tutoring",
-    "online physics chemistry biology tutor",
   ],
 });
 
@@ -71,26 +72,18 @@ export default async function AcademicTutoringPage() {
           name: "Scholarlink Online Academic Tutoring",
           description:
             "Live 1-on-1 online Academic Tutoring for IGCSE, O/A Levels, IB, and school & college subjects.",
-          basePath: "/academic-tutoring",
-          paramKey: "program",
+          categories,
+          allPrograms: programs,
         })}
       />
 
-      <Suspense
-        fallback={
-          <div className="bg-[#001d3d] py-32 text-center text-sm text-slate-300">
-            Loading academic tutoring...
-          </div>
-        }
-      >
-        <ProgramHub
-          mode="tutoring"
-          initialCategories={categories}
-          initialPrograms={programs}
-          initialReviews={reviews}
-          initialTutors={tutors}
-        />
-      </Suspense>
+      <ProgramHub
+        mode="tutoring"
+        initialCategories={categories}
+        initialPrograms={programs}
+        initialReviews={reviews}
+        initialTutors={tutors}
+      />
     </>
   );
 }

@@ -6,7 +6,7 @@ import { buildBreadcrumbJsonLd, buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "About Us",
   description:
-    "Learn about Scholarlink Online Tutors, our mission, values centered teaching standards, and personalized online education for students in the GCC, UK, Canada, and worldwide.",
+    "Learn about Scholarlink Online Tutors, our vetted faculty, and personalized 1-on-1 online education for families in the GCC, UK, Canada & Pakistan.",
   path: "/about",
   keywords: [
     "about Scholarlink",

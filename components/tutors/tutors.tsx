@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   getTutorDegree,
+  getTutorHref,
   getTutorImage,
   getTutorName,
   getTutorRole,
@@ -20,7 +21,13 @@ interface TutorsProps {
   initialTutors?: TutorMember[];
 }
 
-function AcademyHeadCard({ tutor }: { tutor: TutorMember }) {
+function AcademyHeadCard({
+  tutor,
+  profileHref,
+}: {
+  tutor: TutorMember;
+  profileHref: string;
+}) {
   const name = getTutorName(tutor);
   const role = getTutorRole(tutor);
   const degree = getTutorDegree(tutor);
@@ -28,7 +35,7 @@ function AcademyHeadCard({ tutor }: { tutor: TutorMember }) {
 
   return (
     <Link
-      href={`/tutors/${encodeURIComponent(tutor.id)}`}
+      href={profileHref}
       aria-label={`View profile for ${name}`}
       className="group relative flex h-full flex-col items-center p-5 text-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:p-6"
     >
@@ -129,7 +136,10 @@ export function Tutors({ initialTutors }: TutorsProps = {}) {
               className="h-full"
             >
               <SpotlightCard className="h-full rounded-3xl border border-amber-400/55 bg-white/95 shadow-[0_14px_34px_-22px_rgba(179,130,0,0.22)] transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accent/85 hover:bg-white hover:shadow-[0_18px_38px_-20px_rgba(179,130,0,0.3)] dark:border-amber-300/35 dark:bg-[#161410]/85 dark:shadow-[inset_0_1px_0_rgba(255,236,195,0.12)] dark:hover:border-amber-300/70 dark:hover:bg-[#1d1a14]/95">
-                <AcademyHeadCard tutor={tutor} />
+                <AcademyHeadCard
+                  tutor={tutor}
+                  profileHref={getTutorHref(tutor, tutors)}
+                />
               </SpotlightCard>
             </m.div>
           ))}

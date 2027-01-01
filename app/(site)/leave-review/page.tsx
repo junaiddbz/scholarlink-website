@@ -11,6 +11,10 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Share your verified parent or student review for your Scholarlink course and tutor. Rate both the program and mentor with optional photo or video feedback.",
   path: "/leave-review",
+  robots: {
+    index: false,
+    follow: true,
+  },
   keywords: [
     "Scholarlink reviews",
     "leave a review Scholarlink",

@@ -11,9 +11,9 @@ import {
 export const revalidate = 300;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Admissions",
+  title: "Admissions & Free Demo",
   description:
-    "Apply to Scholarlink Online Tutors anytime. Book a free trial demo session and get a personalized learning plan across GCC, UK, Canada, and global timezones.",
+    "Simple 4-step enrollment with a complimentary 1-on-1 trial demo class. Personalized online tutoring schedules across GCC, UK, Canada, and Pakistan timezones.",
   path: "/admissions",
   keywords: [
     "online tutoring admissions",

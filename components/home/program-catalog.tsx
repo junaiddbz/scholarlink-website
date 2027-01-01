@@ -17,6 +17,8 @@ import {
   type Program,
   type ProgramCategoryMeta,
 } from "@/lib/programs";
+import { getProgramHref } from "@/lib/program-seo";
+import { getCourseCategoryHubHref } from "@/lib/seo-hubs";
 import {
   getCategoryIcon,
   getCategoryTheme,
@@ -172,10 +174,15 @@ export function ProgramCatalog({
                   <div className="mt-5 grid flex-1 grid-cols-1 gap-2.5 sm:auto-rows-fr sm:grid-cols-2 sm:gap-3">
                     {academicPrograms.slice(0, 6).map((subject, idx) => {
                       const SubjectIcon = getProgramIcon(subject.icon);
+                      const subjectHref = getProgramHref(
+                        subject,
+                        categoryMap.get(subject.category),
+                        programs
+                      );
                       return (
                         <Link
                           key={subject.id}
-                          href={`/academic-tutoring?program=${encodeURIComponent(subject.id)}`}
+                          href={subjectHref}
                           className={`group items-center gap-3 rounded-2xl border border-slate-200/90 bg-white/85 px-3.5 py-3 transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-white hover:shadow-sm dark:border-amber-100/10 dark:bg-[#1f1c16]/85 dark:hover:border-amber-300/45 dark:hover:bg-[#27231b] sm:px-4 sm:py-4 ${
                             idx >= 4 ? "hidden sm:flex" : "flex"
                           }`}
@@ -265,11 +272,14 @@ export function ProgramCatalog({
                     {courseCategories.map((category) => {
                       const Icon = getCategoryIcon(category);
                       const theme = getCategoryTheme(category);
+                      const categoryHref =
+                        getCourseCategoryHubHref(category.id) ??
+                        `/courses?category=${encodeURIComponent(category.id)}`;
 
                       return (
                         <Link
                           key={category.id}
-                          href={`/courses?category=${encodeURIComponent(category.id)}`}
+                          href={categoryHref}
                           className="group flex h-full items-start gap-3 rounded-2xl border border-slate-200/90 bg-white/85 p-3.5 transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-white hover:shadow-sm dark:border-amber-100/10 dark:bg-[#1f1c16]/85 dark:hover:border-amber-300/45 dark:hover:bg-[#27231b] sm:flex-col sm:justify-between sm:p-4 lg:p-5"
                         >
                           <div className="flex shrink-0 items-center justify-between sm:w-full">

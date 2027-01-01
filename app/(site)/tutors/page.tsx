@@ -16,13 +16,14 @@ import {
 export const revalidate = 60;
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Tutors",
+  title: "Our Tutors",
   description:
-    "Meet Scholarlink's vetted lead tutors and subject specialists teaching Maths, Sciences, IELTS, Quran, Coding, and Creative Media online.",
+    "Meet Scholarlink's vetted lead tutors and subject specialists teaching Maths, Sciences, English, Urdu, IELTS, Quran, Coding, and AI online.",
   path: "/tutors",
   keywords: [
     "qualified online tutors",
     "Scholarlink tutors",
+    "online tutoring in Urdu",
     "O Level maths science tutors",
     "IELTS instructors online",
     "online Quran teachers",

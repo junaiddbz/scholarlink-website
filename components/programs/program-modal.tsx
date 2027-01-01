@@ -33,6 +33,7 @@ import {
   type Program,
   type ProgramCategoryMeta,
 } from "@/lib/programs";
+import { getProgramHref } from "@/lib/program-seo";
 import {
   getCategoryTheme,
   getCustomFieldIcon,
@@ -309,11 +310,9 @@ export function ProgramModal({
     if (!program || typeof window === "undefined") {
       return;
     }
-    const resolvedBase =
-      shareBasePath ?? (isTutoring ? "/academic-tutoring" : "/courses");
-    const paramName = resolvedBase === "/courses" ? "course" : "program";
-    const shareUrl = `${window.location.origin}${resolvedBase}?${paramName}=${encodeURIComponent(
-      program.id
+    const shareUrl = `${window.location.origin}${getProgramHref(
+      program,
+      categoryMeta
     )}`;
 
     if (

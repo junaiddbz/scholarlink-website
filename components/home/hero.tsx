@@ -454,16 +454,16 @@ export function Hero({ videos, initialPoster: initialPosterProp }: HeroProps) {
         <div className="max-w-2xl">
           {/* Editorial 3-line display headline */}
           <m.h1
-            className="font-display text-[1.72rem] font-extrabold leading-[1.08] tracking-tight text-white min-[390px]:text-[1.95rem] sm:text-5xl lg:text-[3.75rem]"
+            className="font-display text-[1.62rem] font-extrabold leading-[1.08] tracking-tight text-white min-[390px]:text-[1.82rem] sm:text-5xl lg:text-[3.6rem]"
             initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
           >
             <span className="whitespace-nowrap">
-              1-on-1 <span className="text-sky-300 dark:text-amber-200">Tutoring</span>
-            </span>
+              1-on-1 <span className="text-sky-300 dark:text-amber-200">Online Tutoring</span>
+            </span>{" "}
             <br />
-            &amp; Specialized Courses
+            &amp; Specialized Courses{" "}
             <br />
             <span className="text-accent">Built for Excellence.</span>
           </m.h1>

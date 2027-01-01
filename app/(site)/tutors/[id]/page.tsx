@@ -1,41 +1,33 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { JsonLd } from "@/components/layout/json-ld";
 import { TutorProfileView } from "@/components/tutors/tutor-profile-view";
 import { PROGRAM_CATEGORIES, PROGRAMS } from "@/lib/programs";
 import { REVIEWS, stripPrivateReviewFields } from "@/lib/reviews";
-import { buildBreadcrumbJsonLd, SITE_NAME, SITE_URL } from "@/lib/seo";
+import {
+  buildBreadcrumbJsonLd,
+  buildTutorPersonJsonLd,
+  SITE_NAME,
+  SITE_OG_IMAGE,
+  SITE_URL,
+} from "@/lib/seo";
 import { readCategories, readPrograms } from "@/lib/store/catalog";
 import { readReviews } from "@/lib/store/reviews";
 import { readTutors } from "@/lib/store/tutors";
 import {
+  findTutorBySlugOrId,
   getTutorDegree,
   getTutorName,
   getTutorRole,
+  isDemoShowcaseTutor,
   stripPrivateTutorFields,
   TUTOR_MEMBERS,
-  type TutorMember,
 } from "@/lib/tutors";
 
 export const revalidate = 60;
 
 interface TutorProfilePageProps {
   params: Promise<{ id: string }>;
-}
-
-function findActiveTutor(tutors: TutorMember[], rawId: string): TutorMember | null {
-  let decoded = rawId;
-  try {
-    decoded = decodeURIComponent(rawId);
-  } catch {
-    decoded = rawId;
-  }
-  const normalized = decoded.trim().toLowerCase();
-  if (!normalized) return null;
-
-  return (
-    tutors.find((item) => item.id.trim().toLowerCase() === normalized) ?? null
-  );
 }
 
 export async function generateMetadata({
@@ -46,15 +38,16 @@ export async function generateMetadata({
   const activeTutors = (rawTutors.length > 0 ? rawTutors : TUTOR_MEMBERS).map(
     stripPrivateTutorFields
   );
-  const tutor = findActiveTutor(activeTutors, id);
+  const match = findTutorBySlugOrId(activeTutors, id);
 
-  if (!tutor) {
+  if (!match) {
     return {
       title: "Tutor Not Found",
       robots: { index: false, follow: false },
     };
   }
 
+  const { tutor, canonicalSlug } = match;
   const name = getTutorName(tutor);
   const role = getTutorRole(tutor);
   const degree = getTutorDegree(tutor);
@@ -65,14 +58,24 @@ export async function generateMetadata({
       : bio
     : `${name} (${degree}) — ${role} at ${SITE_NAME}. View qualifications, subjects taught, verified parent reviews, and book a free trial demo class.`;
 
-  const canonicalPath = `/tutors/${encodeURIComponent(tutor.id)}`;
+  const canonicalPath = `/tutors/${encodeURIComponent(canonicalSlug)}`;
   const ogImages = tutor.image
     ? [{ url: tutor.image, alt: `${name} — ${role}` }]
-    : [{ url: "/assets/logo.png", width: 512, height: 512, alt: SITE_NAME }];
+    : [
+        {
+          url: SITE_OG_IMAGE,
+          width: 1200,
+          height: 630,
+          alt: `${name} — ${role} | ${SITE_NAME}`,
+        },
+      ];
+
+  const isDemo = isDemoShowcaseTutor(tutor);
 
   return {
     title: `${name} — ${role}`,
     description,
+    ...(isDemo ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: canonicalPath,
     },
@@ -80,6 +83,7 @@ export async function generateMetadata({
       title: `${name} — ${role} | ${SITE_NAME}`,
       description,
       url: `${SITE_URL}${canonicalPath}`,
+      siteName: SITE_NAME,
       type: "profile",
       images: ogImages,
     },
@@ -87,7 +91,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${name} — ${role} | ${SITE_NAME}`,
       description,
-      images: tutor.image ? [tutor.image] : ["/assets/logo.png"],
+      images: tutor.image ? [tutor.image] : [SITE_OG_IMAGE],
     },
   };
 }
@@ -107,18 +111,32 @@ export default async function TutorProfilePage({ params }: TutorProfilePageProps
   const activeTutors = (liveTutors.length > 0 ? liveTutors : TUTOR_MEMBERS).map(
     stripPrivateTutorFields
   );
-  const tutor = findActiveTutor(activeTutors, id);
+  const match = findTutorBySlugOrId(activeTutors, id);
 
-  if (!tutor) {
+  if (!match) {
     notFound();
   }
 
+  if (match.matchedByLegacyId) {
+    permanentRedirect(`/tutors/${encodeURIComponent(match.canonicalSlug)}`);
+  }
+
+  const { tutor, canonicalSlug } = match;
   const programs = livePrograms.length > 0 ? livePrograms : PROGRAMS;
   const categories =
     liveCategories.length > 0 ? liveCategories : PROGRAM_CATEGORIES;
   const reviews =
     liveReviews.length > 0 ? liveReviews : REVIEWS.filter((r) => r.isPublished);
   const name = getTutorName(tutor);
+  const canonicalPath = `/tutors/${encodeURIComponent(canonicalSlug)}`;
+
+  const assignedPrograms = programs.filter(
+    (program) =>
+      !program.isArchived &&
+      !program.isDraft &&
+      Array.isArray(program.tutorIds) &&
+      program.tutorIds.includes(tutor.id)
+  );
 
   return (
     <>
@@ -126,12 +144,16 @@ export default async function TutorProfilePage({ params }: TutorProfilePageProps
         data={buildBreadcrumbJsonLd([
           { name: "Home", path: "/" },
           { name: "Tutors", path: "/tutors" },
-          { name, path: `/tutors/${encodeURIComponent(tutor.id)}` },
+          { name, path: canonicalPath },
         ])}
+      />
+      <JsonLd
+        data={buildTutorPersonJsonLd(tutor, canonicalPath, assignedPrograms)}
       />
 
       <TutorProfileView
         tutor={tutor}
+        canonicalPath={canonicalPath}
         programs={programs}
         categories={categories}
         reviews={reviews}
