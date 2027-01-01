@@ -21,9 +21,9 @@ export const SITE_URL = "https://scholarlinktutors.com";
 export const SITE_NAME = "Scholarlink Online Tutors";
 export const SITE_SHORT_NAME = "Scholarlink";
 export const SITE_TITLE =
-  "Scholarlink Online Tutors: 1-on-1 Tutoring & Courses";
+  "Scholarlink Online Tutors: Online Tutoring & Courses";
 export const SITE_DESCRIPTION =
-  "Live 1-on-1 online tutoring & courses for GCC, UK, Canada & Pakistan. IGCSE, O/A Levels, IB, Maths, Sciences, English, Urdu, AI, Coding, IELTS & Quran.";
+  "Live online tutoring & courses for GCC, UK, Canada & Pakistan. IGCSE, O/A Levels, IB, Maths, Sciences, English, Urdu, AI, Coding, IELTS & Quran.";
 export const SITE_EMAIL = "scholarlinkonlinetutors@gmail.com";
 export const SITE_PHONE = "+923310207775";
 export const SITE_OG_IMAGE = "/assets/brand/og-image.png";

@@ -304,7 +304,7 @@ const CURATED_SEO_CONTENT: Record<string, CuratedSeoOverride> = {
       "O Level A Level maths online tutor",
       "online maths tutoring in Urdu and English",
     ],
-    heroHeading: "1-on-1 Online Mathematics Tutoring",
+    heroHeading: "Online Mathematics Tutoring",
     examCodes: [
       "IGCSE 0580 / 0607",
       "O Level 4024",
@@ -356,7 +356,7 @@ const CURATED_SEO_CONTENT: Record<string, CuratedSeoOverride> = {
       "A Level biology online tutor",
       "online biology tutoring in English and Urdu",
     ],
-    heroHeading: "1-on-1 Online Biology Tutoring",
+    heroHeading: "Online Biology Tutoring",
     examCodes: [
       "IGCSE 0610",
       "O Level 5090",
@@ -408,7 +408,7 @@ const CURATED_SEO_CONTENT: Record<string, CuratedSeoOverride> = {
       "A Level chemistry online tutoring",
       "online organic chemistry tutor",
     ],
-    heroHeading: "1-on-1 Online Chemistry Tutoring",
+    heroHeading: "Online Chemistry Tutoring",
     examCodes: [
       "IGCSE 0620",
       "O Level 5070",
@@ -454,7 +454,7 @@ const CURATED_SEO_CONTENT: Record<string, CuratedSeoOverride> = {
       "O Level A Level physics online tutor",
       "IB physics online tutoring",
     ],
-    heroHeading: "1-on-1 Online Physics Tutoring",
+    heroHeading: "Online Physics Tutoring",
     examCodes: [
       "IGCSE 0625",
       "O Level 5054",
@@ -574,7 +574,7 @@ const CURATED_SEO_CONTENT: Record<string, CuratedSeoOverride> = {
       "IGCSE English online tutoring",
       "online English writing and literature tutor",
     ],
-    heroHeading: "1-on-1 Online English Tutoring",
+    heroHeading: "Online English Tutoring",
     examCodes: [
       "IGCSE 0500 / 0510",
       "O Level 1123",
@@ -614,7 +614,7 @@ const CURATED_SEO_CONTENT: Record<string, CuratedSeoOverride> = {
       "Urdu language online classes",
       "O Level IGCSE Urdu online tutor",
     ],
-    heroHeading: "1-on-1 Online Urdu Language Course & Tutoring",
+    heroHeading: "Online Urdu Language Course & Tutoring",
     examCodes: ["O Level Urdu 3247 / 3248", "IGCSE Urdu 0539", "GCSE Urdu"],
     overviewParagraphs: [
       "Build confident Urdu reading, writing, grammar, and spoken fluency with native online Urdu tutors, ideal for overseas families in the UK, UAE, Saudi Arabia, Qatar, and Canada as well as students preparing for Cambridge O Level, IGCSE, or GCSE Urdu.",
@@ -640,7 +640,7 @@ const CURATED_SEO_CONTENT: Record<string, CuratedSeoOverride> = {
     ],
   },
   "ielts-preparation": {
-    seoTitle: "Online IELTS Preparation Course (1-on-1 Live)",
+    seoTitle: "Online IELTS Preparation Course",
     seoDescription:
       "Band-focused 1-on-1 online IELTS preparation for Academic & General Training with Speaking mock interviews, Writing scoring & Reading drills.",
     keywords: [
@@ -674,7 +674,7 @@ const CURATED_SEO_CONTENT: Record<string, CuratedSeoOverride> = {
     ],
   },
   "nazra-quran": {
-    seoTitle: "Online Nazra Quran & Tajweed Classes (1-on-1)",
+    seoTitle: "Online Nazra Quran & Tajweed Classes",
     seoDescription:
       "1-on-1 online Nazra Quran & Tajweed classes with vetted male & female tutors. Noorani Qaida, fluent recitation & flexible timings. Free demo.",
     keywords: [
@@ -683,7 +683,7 @@ const CURATED_SEO_CONTENT: Record<string, CuratedSeoOverride> = {
       "online Tajweed classes for kids",
       "female online Quran tutor",
     ],
-    heroHeading: "1-on-1 Online Nazra Quran & Tajweed Classes",
+    heroHeading: "Online Nazra Quran & Tajweed Classes",
     overviewParagraphs: [
       "Learn fluent Quran recitation with authentic Tajweed rules in patient, encouraging 1-on-1 live classes led by qualified male and female Quran instructors.",
       "Ideal for children starting from Noorani Qaida as well as adults refining Makharij and recitation fluency across UK, GCC, Canada, US, and Pakistan timezones.",
@@ -748,7 +748,7 @@ export function buildProgramSeoEnrichment(
   const seoTitle =
     program.seoTitle?.trim() ||
     (isTutoring
-      ? `Online ${cleanTitle} Tutoring (1-on-1 Live)`
+      ? `Online ${cleanTitle} Tutoring`
       : `${cleanTitle} Online Course`);
 
   const rawSeoDescription =
@@ -833,7 +833,7 @@ export function buildProgramSeoEnrichment(
       "online courses",
     ],
     heroHeading: isTutoring
-      ? `1-on-1 Online ${cleanTitle} Tutoring`
+      ? `Online ${cleanTitle} Tutoring`
       : `${cleanTitle} Online Course`,
     overviewParagraphs,
     keyOutcomes,

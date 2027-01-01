@@ -454,13 +454,13 @@ export function Hero({ videos, initialPoster: initialPosterProp }: HeroProps) {
         <div className="max-w-2xl">
           {/* Editorial 3-line display headline */}
           <m.h1
-            className="font-display text-[1.62rem] font-extrabold leading-[1.08] tracking-tight text-white min-[390px]:text-[1.82rem] sm:text-5xl lg:text-[3.6rem]"
+            className="font-display text-[1.78rem] font-extrabold leading-[1.08] tracking-tight text-white min-[390px]:text-[2rem] sm:text-5xl lg:text-[3.75rem]"
             initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
           >
-            <span className="whitespace-nowrap">
-              1-on-1 <span className="text-sky-300 dark:text-amber-200">Online Tutoring</span>
+            <span className="whitespace-nowrap text-sky-300 dark:text-amber-200">
+              Online Tutoring
             </span>{" "}
             <br />
             &amp; Specialized Courses{" "}
@@ -475,7 +475,7 @@ export function Hero({ videos, initialPoster: initialPosterProp }: HeroProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: 0.08 }}
           >
-            Live individual academic tutoring for IGCSE, O/A Levels, IB, and school
+            Personalized academic tutoring for IGCSE, O/A Levels, IB, and school
             subjects alongside structured online courses in Tech, Languages,
             Quran, and Creative Media. Trusted by families across the GCC, UK,
             Canada, and worldwide.

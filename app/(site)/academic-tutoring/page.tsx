@@ -22,7 +22,7 @@ export const revalidate = 60;
 export const metadata: Metadata = buildPageMetadata({
   title: "Academic Tutoring",
   description:
-    "1-on-1 online tutoring for IGCSE, O/A Levels, IB, Maths, Biology, Chemistry, Physics, English & Urdu across UK, GCC, Canada & Pakistan. Book a free demo.",
+    "Online tutoring for IGCSE, O/A Levels, IB, Maths, Biology, Chemistry, Physics, English & Urdu across UK, GCC, Canada & Pakistan. Book a free demo.",
   path: "/academic-tutoring",
   keywords: [
     "online academic tutoring",
