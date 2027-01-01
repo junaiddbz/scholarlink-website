@@ -56,31 +56,31 @@ export async function generateMetadata({
     ? bio.length > 158
       ? `${bio.slice(0, 155).trimEnd()}...`
       : bio
-    : `${name} (${degree}) — ${role} at ${SITE_NAME}. View qualifications, subjects taught, verified parent reviews, and book a free trial demo class.`;
+    : `${name} (${degree}), ${role} at ${SITE_NAME}. View qualifications, subjects taught, verified parent reviews, and book a free trial demo class.`;
 
   const canonicalPath = `/tutors/${encodeURIComponent(canonicalSlug)}`;
   const ogImages = tutor.image
-    ? [{ url: tutor.image, alt: `${name} — ${role}` }]
+    ? [{ url: tutor.image, alt: `${name}, ${role}` }]
     : [
         {
           url: SITE_OG_IMAGE,
           width: 1200,
           height: 630,
-          alt: `${name} — ${role} | ${SITE_NAME}`,
+          alt: `${name}, ${role} | ${SITE_NAME}`,
         },
       ];
 
   const isDemo = isDemoShowcaseTutor(tutor);
 
   return {
-    title: `${name} — ${role}`,
+    title: `${name}, ${role}`,
     description,
     ...(isDemo ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: canonicalPath,
     },
     openGraph: {
-      title: `${name} — ${role} | ${SITE_NAME}`,
+      title: `${name}, ${role} | ${SITE_NAME}`,
       description,
       url: `${SITE_URL}${canonicalPath}`,
       siteName: SITE_NAME,
@@ -89,7 +89,7 @@ export async function generateMetadata({
     },
     twitter: {
       card: "summary_large_image",
-      title: `${name} — ${role} | ${SITE_NAME}`,
+      title: `${name}, ${role} | ${SITE_NAME}`,
       description,
       images: tutor.image ? [tutor.image] : [SITE_OG_IMAGE],
     },

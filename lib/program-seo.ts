@@ -313,7 +313,7 @@ const CURATED_SEO_CONTENT: Record<string, CuratedSeoOverride> = {
       "IB AA & AI",
     ],
     overviewParagraphs: [
-      "Scholarlink's 1-on-1 online mathematics tutoring builds deep conceptual clarity across Algebra, Geometry, Trigonometry, Calculus, Probability, and Statistics—so students stop memorizing steps and start solving unfamiliar exam questions with confidence.",
+      "Scholarlink's 1-on-1 online mathematics tutoring builds deep conceptual clarity across Algebra, Geometry, Trigonometry, Calculus, Probability, and Statistics so students stop memorizing steps and start solving unfamiliar exam questions with confidence.",
       "Every lesson is taught live on an interactive digital whiteboard with worked examples, topical past-paper drills, and clear marking-scheme feedback. Families can choose instruction in English or bilingual Urdu-English across UK, GCC, Canada, and Pakistan timezones.",
     ],
     keyOutcomes: [
@@ -366,7 +366,7 @@ const CURATED_SEO_CONTENT: Record<string, CuratedSeoOverride> = {
     ],
     overviewParagraphs: [
       "Master cell biology, human physiology, genetics, enzymes, ecology, and experimental design with specialist online biology tutors who know exactly what Cambridge, Edexcel, and IB examiners award marks for.",
-      "Rather than overwhelming students with passive slides, our 1-on-1 live sessions use labeled visual diagrams, keyword-precision mark-scheme training, and Alternative-to-Practical (ATP) paper drills—available in English or Urdu-supported sessions worldwide.",
+      "Rather than overwhelming students with passive slides, our 1-on-1 live sessions use labeled visual diagrams, keyword-precision mark-scheme training, and Alternative-to-Practical (ATP) paper drills, available in English or Urdu-supported sessions worldwide.",
     ],
     keyOutcomes: [
       "High-scoring examiner phrasing for structured theory, extended-response, and ATP papers",
@@ -383,7 +383,7 @@ const CURATED_SEO_CONTENT: Record<string, CuratedSeoOverride> = {
       {
         question: "Do tutors also teach O Level (5090), A Level (9700), and IB Biology?",
         answer:
-          "Yes. We match students with subject-qualified biology specialists—including biotechnology and life-science postgraduates—across O Levels, AS/A Levels, GCSE, IB SL/HL, and high-school biology.",
+          "Yes. We match students with subject-qualified biology specialists (including biotechnology and life-science postgraduates) across O Levels, AS/A Levels, GCSE, IB SL/HL, and high-school biology.",
       },
       {
         question: "Are biology tutoring sessions available in Urdu as well as English?",
@@ -501,9 +501,9 @@ const CURATED_SEO_CONTENT: Record<string, CuratedSeoOverride> = {
       "artificial intelligence course for beginners online",
       "learn AI online with live tutor",
     ],
-    heroHeading: "AI Basics — Live Online Artificial Intelligence Course",
+    heroHeading: "AI Basics: Live Online Artificial Intelligence Course",
     overviewParagraphs: [
-      "Designed for curious school students, university learners, and beginners, Scholarlink's live AI Basics course demystifies how modern artificial intelligence works—from machine learning logic and large language models to practical productivity workflows and responsible AI ethics.",
+      "Designed for curious school students, university learners, and beginners, Scholarlink's live AI Basics course demystifies how modern artificial intelligence works, from machine learning logic and large language models to practical productivity workflows and responsible AI ethics.",
       "Instead of pre-recorded videos that students abandon halfway, every class is taught live by a vetted computer science mentor with hands-on demonstrations, guided mini-projects, and a clear downloadable syllabus.",
     ],
     keyOutcomes: [
@@ -540,7 +540,7 @@ const CURATED_SEO_CONTENT: Record<string, CuratedSeoOverride> = {
       "online ML course for students",
       "learn machine learning with live mentor",
     ],
-    heroHeading: "Machine Learning Foundation — Live Online Course",
+    heroHeading: "Machine Learning Foundation Online Course",
     overviewParagraphs: [
       "Take the next step from AI concepts to building real predictive models. Our 12-week Machine Learning Foundation course guides learners through data preprocessing, regression, classification, clustering, model evaluation, and hands-on Python mini-projects.",
       "Taught live in 1-on-1 or small-group sessions by experienced computer science mentors, learners gain portfolio-ready practical skills instead of isolated theory.",
@@ -560,12 +560,12 @@ const CURATED_SEO_CONTENT: Record<string, CuratedSeoOverride> = {
       {
         question: "Will students build real projects during this 12-week online course?",
         answer:
-          "Yes. Students build guided mini-projects across real datasets—cleaning data, training models, evaluating accuracy, and explaining their results.",
+          "Yes. Students build guided mini-projects across real datasets by cleaning data, training models, evaluating accuracy, and explaining their results.",
       },
     ],
   },
   english: {
-    seoTitle: "Online English Tutoring — Writing & Literature",
+    seoTitle: "Online English Tutoring: Writing & Literature",
     seoDescription:
       "1-on-1 online English tutoring for IGCSE, O/A Levels, IB, grammar, essay writing & literature analysis. Flexible global timings & free trial demo.",
     keywords: [
@@ -605,7 +605,7 @@ const CURATED_SEO_CONTENT: Record<string, CuratedSeoOverride> = {
     ],
   },
   "urdu-language": {
-    seoTitle: "Online Urdu Tutoring — Reading, Writing & IGCSE",
+    seoTitle: "Online Urdu Tutoring: Reading, Writing & IGCSE",
     seoDescription:
       "Live 1-on-1 online Urdu tutoring for overseas families (UK, GCC, Canada) & O Level / IGCSE Urdu exams. Build reading, writing & spoken fluency.",
     keywords: [
@@ -617,7 +617,7 @@ const CURATED_SEO_CONTENT: Record<string, CuratedSeoOverride> = {
     heroHeading: "1-on-1 Online Urdu Language Course & Tutoring",
     examCodes: ["O Level Urdu 3247 / 3248", "IGCSE Urdu 0539", "GCSE Urdu"],
     overviewParagraphs: [
-      "Build confident Urdu reading, writing, grammar, and spoken fluency with native online Urdu tutors—ideal for overseas families in the UK, UAE, Saudi Arabia, Qatar, and Canada as well as students preparing for Cambridge O Level, IGCSE, or GCSE Urdu.",
+      "Build confident Urdu reading, writing, grammar, and spoken fluency with native online Urdu tutors, ideal for overseas families in the UK, UAE, Saudi Arabia, Qatar, and Canada as well as students preparing for Cambridge O Level, IGCSE, or GCSE Urdu.",
       "Lessons are tailored to the learner's starting level, from beginner Urdu script (Qaida & reading fluency) to structured comprehension, translation, and essay writing.",
     ],
     keyOutcomes: [
@@ -635,7 +635,7 @@ const CURATED_SEO_CONTENT: Record<string, CuratedSeoOverride> = {
       {
         question: "Do you also offer other academic subjects taught in Urdu?",
         answer:
-          "Yes — visit our Online Tutoring in Urdu hub (/academic-tutoring/urdu-medium) for Maths, Science, Physics, Chemistry, Biology, and school subjects explained in Urdu.",
+          "Yes! Visit our Online Tutoring in Urdu hub (/academic-tutoring/urdu-medium) for Maths, Science, Physics, Chemistry, Biology, and school subjects explained in Urdu.",
       },
     ],
   },
@@ -749,7 +749,7 @@ export function buildProgramSeoEnrichment(
     program.seoTitle?.trim() ||
     (isTutoring
       ? `Online ${cleanTitle} Tutoring (1-on-1 Live)`
-      : `${cleanTitle} — Online Course`);
+      : `${cleanTitle} Online Course`);
 
   const rawSeoDescription =
     program.seoDescription?.trim() ||
@@ -812,7 +812,7 @@ export function buildProgramSeoEnrichment(
           question: `What skill level or prerequisites are needed for ${cleanTitle}?`,
           answer: program.prerequisites?.trim()
             ? `This course is built for ${program.level} learners. Recommended prerequisite: ${program.prerequisites.trim()}.`
-            : `This course welcomes ${program.level} learners with no advanced prerequisites—your mentor adapts the starting pace to your background.`,
+            : `This course welcomes ${program.level} learners with no advanced prerequisites. Your mentor adapts the starting pace to your background.`,
         },
         {
           question: `Can I attend a free demo before enrolling in ${cleanTitle}?`,
@@ -834,7 +834,7 @@ export function buildProgramSeoEnrichment(
     ],
     heroHeading: isTutoring
       ? `1-on-1 Online ${cleanTitle} Tutoring`
-      : `${cleanTitle} — Live Online Course`,
+      : `${cleanTitle} Online Course`,
     overviewParagraphs,
     keyOutcomes,
     teachingLanguages: "English & Urdu (Arabic for Quran tracks)",

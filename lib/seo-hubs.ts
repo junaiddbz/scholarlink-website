@@ -66,11 +66,11 @@ export const SEO_HUBS: Record<SeoHubSlug, SeoHubConfig> = {
       "online tutoring mathematics",
     ],
     heroDescription:
-      "Dedicated 1-on-1 online tutoring for Cambridge IGCSE, Edexcel GCSE, O Levels, and AS/A Levels—built around examiner reports, marking schemes, and topical past papers.",
+      "Dedicated 1-on-1 online tutoring for Cambridge IGCSE, Edexcel GCSE, O Levels, and AS/A Levels, built around examiner reports, marking schemes, and topical past papers.",
     overviewHeading: "Structured Exam-Board Mastery for Top Grades",
     overviewParagraphs: [
-      "Excelling in Cambridge IGCSE, O Levels, and A Levels requires more than textbook reading—students need precise command-word understanding, Alternative-to-Practical (ATP) fluency, and timed past-paper habits.",
-      "Scholarlink pairs each student with a vetted subject specialist across Maths (0580 / 4024 / 9709), Biology (0610 / 5090 / 9700), Chemistry (0620 / 5070 / 9701), Physics (0625 / 5054 / 9702), English, and Humanities—with flexible scheduling across UK, UAE, Saudi Arabia, Qatar, Canada, and Pakistan.",
+      "Excelling in Cambridge IGCSE, O Levels, and A Levels requires more than textbook reading. Students need precise command-word understanding, Alternative-to-Practical (ATP) fluency, and timed past-paper habits.",
+      "Scholarlink pairs each student with a vetted subject specialist across Maths (0580 / 4024 / 9709), Biology (0610 / 5090 / 9700), Chemistry (0620 / 5070 / 9701), Physics (0625 / 5054 / 9702), English, and Humanities, with flexible scheduling across the UK, UAE, Saudi Arabia, Qatar, Canada, and Pakistan.",
     ],
     highlights: [
       "Exact syllabus alignment for Cambridge CAIE, Edexcel IAL/GCSE, AQA, and OCR",
@@ -123,11 +123,11 @@ export const SEO_HUBS: Record<SeoHubSlug, SeoHubConfig> = {
       "IB MYP online tutoring",
     ],
     heroDescription:
-      "Personalized 1-on-1 IB MYP and Diploma Programme (SL & HL) online tutoring in Mathematics, Sciences, and English—focused on deep conceptual inquiry and criterion-based assessment.",
+      "Personalized 1-on-1 IB MYP and Diploma Programme (SL & HL) online tutoring in Mathematics, Sciences, and English, focused on deep conceptual inquiry and criterion-based assessment.",
     overviewHeading: "Built for IB SL, HL & Criterion-Referenced Assessment",
     overviewParagraphs: [
       "The International Baccalaureate rewards analytical thinking, real-world application, and structured scientific/mathematical communication rather than rote memorization.",
-      "Our IB subject specialists coach both Standard Level (SL) and Higher Level (HL) learners across IB Mathematics (AA & AI), Biology, Chemistry, Physics, and Language & Literature—supporting Paper 1, Paper 2, data-based questions, and Internal Assessment (IA) structure.",
+      "Our IB subject specialists coach both Standard Level (SL) and Higher Level (HL) learners across IB Mathematics (AA & AI), Biology, Chemistry, Physics, and Language & Literature, supporting Paper 1, Paper 2, data-based questions, and Internal Assessment (IA) structure.",
     ],
     highlights: [
       "Specialized coaching for IB Maths AA/AI, IB Biology, Chemistry, Physics, and English",
@@ -164,7 +164,7 @@ export const SEO_HUBS: Record<SeoHubSlug, SeoHubConfig> = {
     shortLabel: "Online Tutoring in Urdu",
     eyebrow: "Bilingual Urdu & English Mentorship",
     title: "Online Tutoring in Urdu & Bilingual Support",
-    seoTitle: "Online Tutoring in Urdu — Maths, Science & IGCSE",
+    seoTitle: "Online Tutoring in Urdu: Maths, Science & IGCSE",
     seoDescription:
       "1-on-1 online tutoring in Urdu & bilingual Urdu-English for Maths, Biology, Chemistry, Physics, English, Quran & O/A Levels across Pakistan, UK, GCC & Canada.",
     keywords: [
@@ -176,11 +176,11 @@ export const SEO_HUBS: Record<SeoHubSlug, SeoHubConfig> = {
       "Pakistani online tutors UK GCC Canada",
     ],
     heroDescription:
-      "Learn Maths, Sciences, English, Computer Science, and Quran online with vetted mentors who explain concepts clearly in Urdu or bilingual Urdu-English—while keeping written exams sharp.",
+      "Learn Maths, Sciences, English, Computer Science, and Quran online with vetted mentors who explain concepts clearly in Urdu or bilingual Urdu-English while keeping written exams sharp.",
     overviewHeading: "Clear Explanations in Urdu, International Standards in Exams",
     overviewParagraphs: [
       "Many students grasp challenging Mathematics, Biology, Chemistry, Physics, or Coding concepts twice as fast when a patient teacher explains the core logic in Urdu alongside standard English academic terminology.",
-      "Whether your family lives in Pakistan, the UAE, Saudi Arabia, Qatar, the UK, or Canada—or you want dedicated Urdu language & Cambridge O Level / IGCSE Urdu coaching—Scholarlink matches you with fluent Urdu-speaking subject specialists for live 1-on-1 classes.",
+      "Whether your family lives in Pakistan, the UAE, Saudi Arabia, Qatar, the UK, or Canada, or you want dedicated Urdu language and Cambridge O Level / IGCSE Urdu coaching, Scholarlink matches you with fluent Urdu-speaking subject specialists for live 1-on-1 classes.",
     ],
     highlights: [
       "Bilingual Urdu-English concept explanation for Maths, Physics, Chemistry, Biology & IT",
@@ -234,11 +234,11 @@ export const SEO_HUBS: Record<SeoHubSlug, SeoHubConfig> = {
       "coding classes for kids and teens online",
     ],
     heroDescription:
-      "Live, project-based online courses in Artificial Intelligence, Machine Learning, Python & Java programming, Robotics, and digital productivity—guided by real computer science mentors.",
-    overviewHeading: "Learn AI & Coding Live With Mentors—Not Pre-Recorded Videos",
+      "Live, project-based online courses in Artificial Intelligence, Machine Learning, Python & Java programming, Robotics, and digital productivity, guided by real computer science mentors.",
+    overviewHeading: "Learn AI & Coding Live With Mentors, Not Pre-Recorded Videos",
     overviewParagraphs: [
       "Students and young professionals learn technology fastest when they write real code, test real AI tools, and debug live with a mentor who answers questions on the spot.",
-      "Scholarlink's Computer & AI department offers structured pathways from foundational digital literacy and AI Basics to Python, Java, Robotics, and Machine Learning Foundation—each backed by clear weekly milestones, practical mini-projects, and downloadable syllabus outlines.",
+      "Scholarlink's Computer & AI department offers structured pathways from foundational digital literacy and AI Basics to Python, Java, Robotics, and Machine Learning Foundation, each backed by clear weekly milestones, practical mini-projects, and downloadable syllabus outlines.",
     ],
     highlights: [
       "Dedicated AI pathway: start with AI Basics and advance into Machine Learning Foundation",
@@ -296,7 +296,7 @@ export const SEO_HUBS: Record<SeoHubSlug, SeoHubConfig> = {
       "Master English writing and speaking, hit your target IELTS band score, or build fluency in Urdu and Arabic through live interactive 1-on-1 and small-group classes.",
     overviewHeading: "Practical Fluency Backed by Live Mentor Feedback",
     overviewParagraphs: [
-      "Language fluency grows through real speaking practice and direct written correction—something apps and passive videos cannot replace.",
+      "Language fluency grows through real speaking practice and direct written correction, which apps and passive videos cannot replace.",
       "From band-focused IELTS Academic & General Training to school English Literature, Spoken English confidence, Creative Writing, Arabic, and Urdu, our language instructors customize every lesson to your starting level and timeline.",
     ],
     highlights: [
@@ -334,8 +334,8 @@ export const SEO_HUBS: Record<SeoHubSlug, SeoHubConfig> = {
     path: "/courses/quran-studies",
     shortLabel: "Quran & Tajweed",
     eyebrow: "Structured Islamic Learning",
-    title: "Online Quran Classes — Nazra, Hifz, Tarjama & Tafseer",
-    seoTitle: "Online Quran Classes — Nazra, Hifz & Tajweed",
+    title: "Online Quran Classes: Nazra, Hifz, Tarjama & Tafseer",
+    seoTitle: "Online Quran Classes: Nazra, Hifz & Tajweed",
     seoDescription:
       "1-on-1 online Quran classes with vetted male & female tutors for Noorani Qaida, Nazra with Tajweed, Hifz, Tarjama & Tafseer in English, Urdu & Arabic.",
     keywords: [
@@ -347,7 +347,7 @@ export const SEO_HUBS: Record<SeoHubSlug, SeoHubConfig> = {
       "Tarjama and Tafseer online course",
     ],
     heroDescription:
-      "Patient, authentic 1-on-1 online Quran classes for children and adults—covering Noorani Qaida, Nazra with Tajweed, structured Hifz memorization, Tarjama, and Tafseer.",
+      "Patient, authentic 1-on-1 online Quran classes for children and adults covering Noorani Qaida, Nazra with Tajweed, structured Hifz memorization, Tarjama, and Tafseer.",
     overviewHeading: "Authentic Recitation & Understanding at Your Family's Schedule",
     overviewParagraphs: [
       "Scholarlink connects families worldwide with qualified male and female Quran teachers who combine authentic Tajweed knowledge with warm, patient pedagogy for children and adults alike.",
@@ -403,7 +403,7 @@ export const SEO_HUBS: Record<SeoHubSlug, SeoHubConfig> = {
       "Master Graphic Designing (Canva & Adobe), Video Editing & Animation, and Digital Marketing in live mentor-led sessions built around real-world portfolio projects.",
     overviewHeading: "Portfolio-Driven Creative Skills for Study, Brand & Freelance Work",
     overviewParagraphs: [
-      "Whether you're a student exploring creative careers, an aspiring freelancer, or a business owner wanting sharper visual content, Scholarlink's Creative Media courses focus on real deliverables—not dry tool tours.",
+      "Whether you're a student exploring creative careers, an aspiring freelancer, or a business owner wanting sharper visual content, Scholarlink's Creative Media courses focus on real deliverables rather than dry tool tours.",
       "Every week you design brand assets, cut engaging short-form/long-form video edits, or map practical social media campaigns with direct live feedback from an experienced creative mentor.",
     ],
     highlights: [

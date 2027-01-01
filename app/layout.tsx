@@ -75,6 +75,35 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  icons: {
+    icon: [
+      {
+        url: "/assets/brand/favicon-light-96.png",
+        media: "(prefers-color-scheme: light)",
+        type: "image/png",
+        sizes: "96x96",
+      },
+      {
+        url: "/assets/brand/favicon-dark-96.png",
+        media: "(prefers-color-scheme: dark)",
+        type: "image/png",
+        sizes: "96x96",
+      },
+      {
+        url: "/assets/brand/favicon-light.png",
+        media: "(prefers-color-scheme: light)",
+        type: "image/png",
+        sizes: "512x512",
+      },
+      {
+        url: "/assets/brand/favicon-dark.png",
+        media: "(prefers-color-scheme: dark)",
+        type: "image/png",
+        sizes: "512x512",
+      },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -87,7 +116,7 @@ export const metadata: Metadata = {
         url: SITE_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Scholarlink Online Tutors — Learn Smarter, Build Brighter Futures",
+        alt: "Scholarlink Online Tutors: Learn Smarter, Build Brighter Futures",
       },
     ],
   },

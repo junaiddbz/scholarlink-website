@@ -21,7 +21,7 @@ export const SITE_URL = "https://scholarlinktutors.com";
 export const SITE_NAME = "Scholarlink Online Tutors";
 export const SITE_SHORT_NAME = "Scholarlink";
 export const SITE_TITLE =
-  "Scholarlink Online Tutors — 1-on-1 Tutoring & Courses";
+  "Scholarlink Online Tutors: 1-on-1 Tutoring & Courses";
 export const SITE_DESCRIPTION =
   "Live 1-on-1 online tutoring & courses for GCC, UK, Canada & Pakistan. IGCSE, O/A Levels, IB, Maths, Sciences, English, Urdu, AI, Coding, IELTS & Quran.";
 export const SITE_EMAIL = "scholarlinkonlinetutors@gmail.com";
@@ -71,7 +71,7 @@ export function buildPageMetadata({
           url: SITE_OG_IMAGE,
           width: 1200,
           height: 630,
-          alt: `${title} — ${SITE_NAME}`,
+          alt: `${title} | ${SITE_NAME}`,
         },
       ],
     },
@@ -461,7 +461,7 @@ export function buildTutorPersonJsonLd(
     "@id": `${SITE_URL}${canonicalPath}#person`,
     name,
     jobTitle: role,
-    description: tutor.bio?.trim() || `${name} (${degree}) — ${role} at ${SITE_NAME}.`,
+    description: tutor.bio?.trim() || `${name} (${degree}), ${role} at ${SITE_NAME}.`,
     url: `${SITE_URL}${canonicalPath}`,
     image: tutor.image
       ? tutor.image.startsWith("http")
